@@ -1,0 +1,58 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Dealer Management</h1>
+    <p class="adm-page-sub">Verify partner dealerships, monitor inventory, and manage suspensions.</p>
+  </div>
+</div>
+
+<section class="adm-card">
+  <form method="get" class="adm-filter-bar">
+    <input type="text" name="q" value="{{ q }}" class="adm-input" placeholder="Search business, dealer, city...">
+    <select name="status" class="adm-select">
+      <option value="">All Verification Statuses</option>
+      <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="Verified" {% if status_filter == 'Verified' %}selected{% endif %}>Verified</option>
+      <option value="Rejected" {% if status_filter == 'Rejected' %}selected{% endif %}>Rejected</option>
+      <option value="Suspended" {% if status_filter == 'Suspended' %}selected{% endif %}>Suspended</option>
+    </select>
+    <button type="submit" class="adm-btn adm-btn-red">Filter</button>
+  </form>
+
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Dealer</th><th>Business Name</th><th>Contact</th><th>Location</th>
+          <th>Vehicles</th><th>Sold</th><th>Verification</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in dealers %}
+          <tr>
+            <td>#{{ d.pk }}</td>
+            <td><strong>{{ d.dealer_name }}</strong></td>
+            <td>{{ d.business_name }}</td>
+            <td>{{ d.email }}<div style="font-size:0.74rem;color:var(--adm-muted);">{{ d.phone }}</div></td>
+            <td>{{ d.location }}</td>
+            <td>{{ d.total_vehicles }}</td>
+            <td>{{ d.sold_vehicles }}</td>
+            <td><span class="adm-badge {% if d.verification_status == 'Verified' %}green{% elif d.verification_status == 'Pending' %}orange{% else %}red{% endif %}">{{ d.verification_status }}</span></td>
+            <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <a href="{% url 'admin_panel:dealer_detail' d.pk %}" class="adm-btn adm-btn-sm">Performance</a>
+              {% if d.verification_status != 'Verified' %}
+                <form method="post" action="{% url 'admin_panel:dealer_verify' d.pk %}">{% csrf_token %}<input type="hidden" name="verification_status" value="Verified"><button class="adm-btn adm-btn-sm adm-btn-green">Approve</button></form>
+              {% endif %}
+              {% if d.verification_status == 'Verified' %}
+                <form method="post" action="{% url 'admin_panel:dealer_verify' d.pk %}">{% csrf_token %}<input type="hidden" name="verification_status" value="Suspended"><button class="adm-btn adm-btn-sm" style="color:#ff6b70;">Suspend</button></form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

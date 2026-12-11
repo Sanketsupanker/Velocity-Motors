@@ -1,0 +1,38 @@
+from django.contrib import admin
+from .models import (
+    ActivityLog,
+    Booking,
+    CustomerProfile,
+    DealerProfile,
+    Enquiry,
+    Notification,
+    Payment,
+    Review,
+    Sale,
+    TestDriveRequest,
+    Vehicle,
+    VehicleBrand,
+    VehicleCategory,
+    VehicleImage,
+    VehicleStatusLog,
+    WebsiteSetting,
+)
+
+admin.site.register([
+    CustomerProfile,
+    DealerProfile,
+    VehicleBrand,
+    VehicleCategory,
+    Vehicle,
+    VehicleImage,
+    VehicleStatusLog,
+    Booking,
+    Payment,
+    Sale,
+    Enquiry,
+    TestDriveRequest,
+    Review,
+    Notification,
+    ActivityLog,
+    WebsiteSetting,
+])

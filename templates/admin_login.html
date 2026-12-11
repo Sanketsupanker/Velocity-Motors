@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In — VELOCITY MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/details.css">
+  <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+  <header class="site-header is-solid" id="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="brand-logo" aria-label="VELOCITY MOTORS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+            <path d="M10 4L16 12L22 4" stroke="#D71920" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <span class="brand-sub">SHOWROOM ADMIN PORTAL</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Explore Cars</a>
+        <a href="luxury.html" class="nav-link">Luxury Collection</a>
+        <a href="sell_car.html" class="nav-link">Sell Your Car</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Client Login</a>
+        <a href="contact.html" class="btn btn-primary header-contact-btn">Contact</a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-section">
+      <div class="container">
+        <div class="auth-split" style="border-top: 2px solid var(--accent-red);">
+          <div class="auth-visual">
+            <img src="../static/images/hero/hero-porsche-showroom.jpg" alt="VELOCITY MOTORS Showroom Admin Console">
+            <div class="auth-visual-caption">
+              <span class="eyebrow">Restricted Management</span>
+              <h2 class="section-heading" style="font-size: 1.75rem;">Showroom Admin Console</h2>
+              <p style="color: var(--text-silver); font-size: 0.9rem; margin-top: 8px;">Approve user Sell-Car submissions, manage live inventory, and audit Razorpay transactions.</p>
+            </div>
+          </div>
+
+          <div class="auth-form-panel">
+            <span class="eyebrow">Administrator Access</span>
+            <h1 class="section-heading" style="font-size: 2rem; margin-bottom: 24px;">Admin Sign In</h1>
+            <form id="admin-login-form" class="filter-stack" novalidate>
+              <div class="form-group">
+                <label for="admin-login-email" class="form-label">Admin Email</label>
+                <input type="email" id="admin-login-email" class="form-control" placeholder="admin@velocitymotors.in" required>
+              </div>
+              <div class="form-group">
+                <label for="admin-login-password" class="form-label">Admin Password</label>
+                <input type="password" id="admin-login-password" class="form-control" placeholder="Enter admin password" required>
+              </div>
+              <p class="form-error" id="admin-login-error" aria-live="polite"></p>
+              <button type="submit" class="btn btn-primary btn-full">Sign In to Admin Dashboard</button>
+            </form>
+
+            <div style="margin-top: 20px; padding: 14px 16px; background: var(--bg-black); border: 1px solid var(--border-subtle); font-size: 0.82rem; color: var(--text-silver);">
+              <strong style="color: var(--accent-red); font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;">Demo Admin Credentials</strong>
+              <p style="margin-top: 6px;">Email: <code>admin@velocitymotors.in</code> &bull; Password: <code>Admin@2026</code></p>
+              <button type="button" class="btn btn-outline btn-sm" id="fill-admin-login" style="margin-top: 10px;">Fill Admin Demo</button>
+            </div>
+
+            <p class="auth-switch">Looking for customer login? <a href="login.html">Go to User Sign In</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 VELOCITY MOTORS. All rights reserved.</p>
+        <div class="footer-bottom-right">
+          <button type="button" class="back-to-top" data-back-to-top>Back to Top</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/wishlist.js"></script>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/forms.js"></script>
+</body>
+</html>

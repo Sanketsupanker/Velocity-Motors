@@ -1,0 +1,40 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Administrator Profile</h1>
+    <p class="adm-page-sub">Last Login: {{ request.user.last_login|date:"d M Y, H:i"|default:"Current Session" }}</p>
+  </div>
+</div>
+
+<div class="adm-grid-2">
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Profile Details</h2>
+    <form method="post" enctype="multipart/form-data" class="adm-timeline">
+      {% csrf_token %}
+      <input type="hidden" name="form_type" value="profile">
+      <div class="adm-form-grid-2">
+        <div class="adm-field"><label class="adm-label">First Name</label><input type="text" name="first_name" value="{{ request.user.first_name }}" class="adm-input"></div>
+        <div class="adm-field"><label class="adm-label">Last Name</label><input type="text" name="last_name" value="{{ request.user.last_name }}" class="adm-input"></div>
+      </div>
+      <div class="adm-field"><label class="adm-label">Email</label><input type="email" name="email" value="{{ request.user.email }}" class="adm-input"></div>
+      <div class="adm-field"><label class="adm-label">Phone</label><input type="text" name="phone" value="{{ profile.phone }}" class="adm-input"></div>
+      <div class="adm-field"><label class="adm-label">Profile Photo</label><input type="file" name="profile_image" accept="image/*" class="adm-input"></div>
+      <button type="submit" class="adm-btn adm-btn-red">Update Profile</button>
+    </form>
+  </div>
+
+  <div class="adm-card" id="password">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Change Password</h2>
+    <form method="post" class="adm-timeline">
+      {% csrf_token %}
+      <input type="hidden" name="form_type" value="password">
+      <div class="adm-field"><label class="adm-label">Current Password</label><input type="password" name="current_password" class="adm-input" required></div>
+      <div class="adm-field"><label class="adm-label">New Password (8+ chars)</label><input type="password" name="new_password" class="adm-input" required></div>
+      <div class="adm-field"><label class="adm-label">Confirm New Password</label><input type="password" name="confirm_password" class="adm-input" required></div>
+      <button type="submit" class="adm-btn adm-btn-red">Update Password</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

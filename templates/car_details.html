@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Details — VELOCITY MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/details.css">
+  <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+  <header class="site-header is-solid" id="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="brand-logo" aria-label="VELOCITY MOTORS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+            <path d="M10 4L16 12L22 4" stroke="#D71920" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <span class="brand-sub">PRIVATE AUTOMOTIVE GALLERY</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link is-active">Explore Cars</a>
+        <a href="luxury.html" class="nav-link">Luxury Collection</a>
+        <a href="sell_car.html" class="nav-link">Sell Your Car</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="icon-btn" aria-label="Saved wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-badge" data-wishlist-count>0</span>
+        </a>
+        <a href="login.html" class="icon-btn" aria-label="Member login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="contact.html" class="btn btn-primary header-contact-btn">Contact</a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+      <div>
+        <div class="mobile-drawer-head">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-list">
+          <a href="home.html" class="mobile-nav-link"><span>Home</span><span>01</span></a>
+          <a href="cars.html" class="mobile-nav-link is-active"><span>Explore Cars</span><span>02</span></a>
+          <a href="luxury.html" class="mobile-nav-link"><span>Luxury Collection</span><span>03</span></a>
+          <a href="sell_car.html" class="mobile-nav-link"><span>Sell Your Car</span><span>04</span></a>
+          <a href="about.html" class="mobile-nav-link"><span>About Us</span><span>05</span></a>
+          <a href="wishlist.html" class="mobile-nav-link"><span>Wishlist</span><span>06</span></a>
+          <a href="login.html" class="mobile-nav-link"><span>Account</span><span>07</span></a>
+        </nav>
+      </div>
+      <div class="mobile-drawer-foot">
+        <a href="contact.html" class="btn btn-primary btn-full">Contact Showroom</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <div class="search-overlay-inner" role="dialog" aria-label="Quick Vehicle Search">
+      <div class="search-overlay-top">
+        <span class="eyebrow" style="margin-bottom: 0;">Showroom Quick Search</span>
+        <button type="button" class="icon-btn" id="search-overlay-close" aria-label="Close search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="search-overlay-input-wrap">
+        <input type="text" id="global-search-input" class="search-overlay-input" placeholder="Search Porsche, BMW M4, AMG GT, SUV...">
+      </div>
+      <div class="search-overlay-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section" style="padding-top: 124px;">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="cars.html">Explore Cars</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="detail-breadcrumb-name">Vehicle</span>
+        </nav>
+
+        <div class="details-top-grid">
+          <div>
+            <div class="gallery-main">
+              <img id="gallery-main-img" src="../static/images/cars/porsche-911-carrera.jpg" alt="Vehicle showcase">
+            </div>
+            <div class="gallery-thumbs" id="gallery-thumbs"></div>
+          </div>
+
+          <aside class="details-summary-card">
+            <span class="eyebrow" id="detail-brand" style="margin-bottom: 10px;">Porsche</span>
+            <h1 class="section-heading" id="detail-title" style="font-size: clamp(1.7rem, 2.6vw, 2.2rem);">911 Carrera</h1>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;" id="detail-location">Mumbai Flagship Gallery</p>
+
+            <div class="details-price-box">
+              <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted);">Showroom Guide Price</span>
+              <div class="details-price" id="detail-price">₹1.99 Cr</div>
+            </div>
+
+            <div class="details-key-specs">
+              <div class="key-spec-item">
+                <div class="key-spec-label">Year</div>
+                <div class="key-spec-val" id="spec-year">2024</div>
+              </div>
+              <div class="key-spec-item">
+                <div class="key-spec-label">Odometer</div>
+                <div class="key-spec-val" id="spec-mileage">1,250 km</div>
+              </div>
+              <div class="key-spec-item">
+                <div class="key-spec-label">Fuel</div>
+                <div class="key-spec-val" id="spec-fuel">Petrol</div>
+              </div>
+              <div class="key-spec-item">
+                <div class="key-spec-label">Transmission</div>
+                <div class="key-spec-val" id="spec-transmission">Automatic</div>
+              </div>
+            </div>
+
+            <div class="details-cta-stack">
+              <button type="button" class="btn btn-primary btn-full" id="btn-book-now">Book Now</button>
+              <button type="button" class="btn btn-outline btn-full" id="btn-test-drive">Schedule Test Drive</button>
+              <button type="button" class="btn btn-outline btn-full" id="btn-contact-seller">Contact Seller</button>
+              <button type="button" class="btn btn-outline btn-full" id="detail-wishlist-btn">Save to Wishlist</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="details-content-grid">
+          <div>
+            <div class="details-panel" id="booking-payment-panel" data-cashfree-env="{{ cashfree_env|default:'sandbox' }}">
+              <span class="eyebrow" style="margin-bottom: 10px;">Cashfree Sandbox Checkout</span>
+              <h2>Book or Purchase This Vehicle</h2>
+
+              {% if not cashfree_configured %}
+              <div style="padding: 16px; border: 1px solid rgba(239,68,68,0.45); background: rgba(239,68,68,0.08); margin-bottom: 18px;">
+                <strong style="color: #f87171;">Cashfree Sandbox Configuration Required</strong>
+                <p style="font-size: 0.88rem; color: var(--text-silver); margin-top: 6px;">
+                  Cashfree Sandbox credentials (<code>CASHFREE_APP_ID</code> and <code>CASHFREE_SECRET_KEY</code>) are not configured in <code>.env</code>. Add valid Sandbox credentials to enable hosted checkout.
+                </p>
+              </div>
+              {% endif %}
+
+              <div class="booking-car-summary" style="display: flex; gap: 16px; align-items: center; padding: 14px; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.02); margin-bottom: 18px;">
+                <img id="book-car-thumb" src="" alt="" style="width: 96px; height: 64px; object-fit: cover; border-radius: 2px; flex-shrink: 0;">
+                <div style="min-width: 0; flex: 1;">
+                  <div id="book-car-name" style="font-family: var(--font-display); font-size: 1.05rem; text-transform: uppercase;">Vehicle</div>
+                  <div style="font-size: 0.85rem; color: var(--text-silver); margin-top: 2px;">Showroom Price: <strong id="book-car-price" style="color: var(--text-white);">—</strong></div>
+                </div>
+              </div>
+
+              <div class="payment-mode-tabs" role="tablist" aria-label="Booking Plan">
+                <button type="button" class="payment-mode-tab is-active" data-pay-mode="token">Token Hold</button>
+                <button type="button" class="payment-mode-tab" data-pay-mode="downpayment">Down Payment</button>
+                <button type="button" class="payment-mode-tab" data-pay-mode="full">Full Purchase</button>
+              </div>
+
+              <div class="amount-presets" id="token-presets">
+                {% for amt in token_amounts %}
+                <button type="button" class="preset-pill {% if amt == 100000 %}is-active{% endif %}" data-token-amount="{{ amt }}">₹{{ amt }} Hold</button>
+                {% endfor %}
+              </div>
+
+              <div class="amount-presets" id="down-presets" style="display: none;">
+                {% for pct in downpayment_pcts %}
+                <button type="button" class="preset-pill {% if pct == 20 %}is-active{% endif %}" data-down-pct="{{ pct }}">{{ pct }}% Down</button>
+                {% endfor %}
+              </div>
+
+              <div class="payment-breakdown">
+                <div class="payment-breakdown-row">
+                  <span>Showroom Price</span>
+                  <strong id="calc-total-price">—</strong>
+                </div>
+                <div class="payment-breakdown-row">
+                  <span>Customer</span>
+                  <strong id="calc-customer-info">Sign in required</strong>
+                </div>
+                <div class="payment-breakdown-row">
+                  <span>Booking Reference</span>
+                  <strong id="calc-booking-ref">Generated on checkout</strong>
+                </div>
+                <div class="payment-breakdown-row is-highlight">
+                  <span>Total Payable Amount</span>
+                  <strong id="calc-payable-now">₹1,00,000</strong>
+                </div>
+                <div class="payment-breakdown-row">
+                  <span>Balance on Delivery / Finance</span>
+                  <strong id="calc-balance">—</strong>
+                </div>
+                <div class="payment-breakdown-row">
+                  <span>Payment Status</span>
+                  <strong id="calc-pay-status">Not Initiated</strong>
+                </div>
+              </div>
+
+              <div id="booking-auth-notice" style="display: none; padding: 14px; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.02); margin-bottom: 16px;">
+                <p style="font-size: 0.88rem; color: var(--text-silver); margin-bottom: 10px;">
+                  Sign in with your Velocity Motors client account to create a booking and proceed to Cashfree Sandbox Checkout.
+                </p>
+                <a href="login.html" id="booking-signin-link" class="btn btn-primary btn-sm">Sign In to Book</a>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-full rzp-btn" id="btn-pay-cashfree" {% if not cashfree_configured %}disabled{% endif %}>
+                Proceed to Secure Payment
+              </button>
+
+              <div class="razorpay-badge-row">
+                <span class="razorpay-pill">Secured by Cashfree &bull; Sandbox Mode (UPI / Cards / NetBanking / Wallets)</span>
+              </div>
+
+              <div id="payment-receipt-box" style="display: none; margin-top: 22px;"></div>
+            </div>
+
+            <div class="details-panel">
+              <h2>Curator's Overview</h2>
+              <p id="detail-description" style="color: var(--text-silver); line-height: 1.75;"></p>
+            </div>
+
+            <div class="details-panel">
+              <h2>Technical Specifications</h2>
+              <div class="specs-table" id="detail-specs-table"></div>
+            </div>
+
+            <div class="details-panel">
+              <h2>Bespoke Equipment &amp; Features</h2>
+              <div class="features-checklist" id="detail-features-list"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="details-panel">
+              <h2>Velocity Provenance</h2>
+              <p style="font-size: 0.9rem; color: var(--text-silver); line-height: 1.7; margin-bottom: 18px;">
+                Every vehicle curated by VELOCITY MOTORS includes multi-point mechanical certification, verified service lineage, and structured ownership transfer.
+              </p>
+              <a href="sell_car.html" class="btn btn-ghost">Have a vehicle to trade in?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-charcoal">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Recommended Alternatives</span>
+            <h2 class="section-heading">Similar Vehicles</h2>
+          </div>
+          <a href="cars.html" class="btn btn-outline">View All Vehicles</a>
+        </div>
+        <div class="vehicles-grid vehicles-grid-3" id="similar-vehicles-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Concierge / Test Drive Modal -->
+  <div class="modal-backdrop" id="concierge-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="concierge-modal-title">
+      <button type="button" class="modal-close" id="concierge-modal-close" aria-label="Close modal">&times;</button>
+      <span class="eyebrow" style="margin-bottom: 10px;">Private Concierge</span>
+      <h2 class="section-heading" id="concierge-modal-title" style="font-size: 1.5rem;">Schedule Private Test Drive</h2>
+      <p id="concierge-modal-car" style="color: var(--text-silver); font-size: 0.9rem; margin: 10px 0 24px;"></p>
+
+      <form id="concierge-modal-form" class="filter-stack" novalidate>
+        <div class="form-group">
+          <label for="modal-name" class="form-label">Full Name</label>
+          <input type="text" id="modal-name" class="form-control" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="modal-email" class="form-label">Email Address</label>
+          <input type="email" id="modal-email" class="form-control" placeholder="name@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label for="modal-phone" class="form-label">Phone Number</label>
+          <input type="tel" id="modal-phone" class="form-control" placeholder="+91 98XXX XXXXX">
+        </div>
+        <div class="form-group" id="modal-date-group">
+          <label for="modal-date" class="form-label">Preferred Date</label>
+          <input type="date" id="modal-date" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Concierge Request</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="home.html" class="brand-logo">
+            <span class="brand-wordmark">
+              <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+              <span class="brand-sub">PRIVATE AUTOMOTIVE GALLERY</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Find Your Drive. Own Your Journey.</p>
+          <p class="footer-meta">Flagship Galleries: Worli Sea Face, Mumbai • Chanakyapuri, New Delhi • Lavelle Road, Bengaluru</p>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="cars.html">Buy Cars</a></li>
+            <li><a href="luxury.html">Luxury Collection</a></li>
+            <li><a href="cars.html?sort=newest">New Arrivals</a></li>
+            <li><a href="sell_car.html">Sell Your Car</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html#dealers">Our Dealers</a></li>
+            <li><a href="contact.html#faqs">FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-links">
+            <li><a href="contact.html#support">Privacy Policy</a></li>
+            <li><a href="contact.html#support">Terms and Conditions</a></li>
+            <li><a href="contact.html#support">Help Centre</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 VELOCITY MOTORS. All rights reserved.</p>
+        <div class="footer-bottom-right">
+          <button type="button" class="back-to-top" data-back-to-top>
+            <span>Back to Top</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+  <script src="../static/js/data.js?v=4"></script>
+  <script src="../static/js/wishlist.js?v=4"></script>
+  <script src="../static/js/main.js?v=6"></script>
+  <script src="../static/js/payment.js?v=11"></script>
+  <script src="../static/js/details.js?v=8"></script>
+</body>
+</html>

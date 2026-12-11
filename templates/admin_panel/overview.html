@@ -1,0 +1,217 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Dashboard Overview</h1>
+    <p class="adm-page-sub">Monitor your dealership operations and business performance.</p>
+  </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <a href="{% url 'admin_panel:vehicle_add' %}" class="adm-btn adm-btn-red">+ Add New Vehicle</a>
+    <a href="{% url 'admin_panel:reports' %}" class="adm-btn">Export Reports</a>
+  </div>
+</div>
+
+<!-- 8 DYNAMIC KPI CARDS WITH SPARKLINE CURVES -->
+<section class="adm-kpi-grid" aria-label="Showroom Key Metrics">
+  {% for k in kpis %}
+    <div class="adm-kpi-card">
+      <div class="adm-kpi-top">
+        <span class="adm-kpi-label">{{ k.label }}</span>
+        <span class="adm-kpi-icon" style="{% if k.tone == 'red' %}color:#ff6b70;border:1px solid rgba(215,25,32,0.35);{% elif k.tone == 'green' %}color:#22C55E;border:1px solid rgba(34,197,94,0.35);{% elif k.tone == 'orange' %}color:#F59E0B;border:1px solid rgba(245,158,11,0.35);{% endif %}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+        </span>
+      </div>
+      <div class="adm-kpi-value">{{ k.value }}</div>
+      <div class="adm-kpi-trend {{ k.tone }}">{{ k.trend }}</div>
+      <svg class="adm-kpi-spark" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="spark-{{ forloop.counter }}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="{% if k.tone == 'green' %}#22C55E{% elif k.tone == 'orange' %}#F59E0B{% else %}#D71920{% endif %}" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="{% if k.tone == 'green' %}#22C55E{% elif k.tone == 'orange' %}#F59E0B{% else %}#D71920{% endif %}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 32 Q 25 22, 48 26 T 95 14 T 145 20 T 200 6 L 200 40 L 0 40 Z" fill="url(#spark-{{ forloop.counter }})"/>
+        <path d="M0 32 Q 25 22, 48 26 T 95 14 T 145 20 T 200 6" fill="none" stroke="{% if k.tone == 'green' %}#22C55E{% elif k.tone == 'orange' %}#F59E0B{% else %}#D71920{% endif %}" stroke-width="1.8"/>
+      </svg>
+    </div>
+  {% endfor %}
+</section>
+
+<!-- ASYMMETRIC COMMAND GRID (LEFT: ANALYTICS | RIGHT: DONUT + SPOTLIGHT VEHICLE) -->
+<div class="adm-overview-split">
+  <div>
+    <section class="adm-card">
+      <div class="adm-card-head">
+        <div>
+          <h2 class="adm-card-title">Statistics — Revenue &amp; Sales</h2>
+          <p style="font-size: 0.78rem; color: var(--adm-muted);">Live MySQL analytics with range filtering</p>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="adm-btn adm-btn-sm" data-chart-range="7d">7D</button>
+          <button type="button" class="adm-btn adm-btn-sm" data-chart-range="30d">30D</button>
+          <button type="button" class="adm-btn adm-btn-sm adm-btn-red" data-chart-range="6m">6M</button>
+          <button type="button" class="adm-btn adm-btn-sm" data-chart-range="year">Year</button>
+          <button type="button" class="adm-btn adm-btn-sm" data-chart-range="custom">Custom</button>
+        </div>
+      </div>
+
+      <div id="adm-custom-date-box" style="display: none; gap: 10px; margin-bottom: 16px; align-items: center; flex-wrap: wrap;">
+        <input type="date" id="adm-range-start" class="adm-input" style="width: auto;">
+        <span style="color: var(--adm-muted);">to</span>
+        <input type="date" id="adm-range-end" class="adm-input" style="width: auto;">
+        <button type="button" id="adm-apply-custom-range" class="adm-btn adm-btn-red adm-btn-sm">Apply</button>
+      </div>
+
+      <div class="adm-grid-2" style="margin-bottom: 0;">
+        <div class="adm-card" style="background: var(--adm-bg); margin-bottom: 0;">
+          <h3 class="adm-card-title" style="margin-bottom: 12px; font-size: 0.88rem;">Monthly Revenue (₹ Cr)</h3>
+          <canvas id="chart-revenue" height="175"></canvas>
+        </div>
+        <div class="adm-card" style="background: var(--adm-bg); margin-bottom: 0;">
+          <h3 class="adm-card-title" style="margin-bottom: 12px; font-size: 0.88rem;">Monthly Vehicle Sales</h3>
+          <canvas id="chart-sales" height="175"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="adm-card" style="margin-bottom: 0;">
+      <div class="adm-card-head">
+        <h2 class="adm-card-title">Vehicle Listing Trends</h2>
+      </div>
+      <canvas id="chart-listings" height="105"></canvas>
+    </section>
+  </div>
+
+  <div>
+    <section class="adm-card">
+      <div class="adm-card-head">
+        <h2 class="adm-card-title">Booking Status Report</h2>
+        <a href="{% url 'admin_panel:bookings' %}" class="adm-btn adm-btn-sm">All</a>
+      </div>
+      <canvas id="chart-bookings" height="205"></canvas>
+    </section>
+
+    {% if recent_listings %}
+      {% with spot=recent_listings.0 %}
+      <section class="adm-card" style="margin-bottom: 0;">
+        <div class="adm-card-head">
+          <h2 class="adm-card-title">Spotlight Listing</h2>
+          <span class="adm-badge {% if spot.status == 'Available' or spot.status == 'Approved' %}green{% elif spot.status == 'Pending Approval' %}orange{% else %}red{% endif %}">{{ spot.status }}</span>
+        </div>
+        <div class="adm-spotlight-car">
+          <img src="{{ spot.image_url }}" alt="{{ spot.model_name }}">
+          <div class="adm-spotlight-watermark">{{ spot.brand.name }}</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <strong style="font-size: 1rem;">{{ spot.brand.name }} {{ spot.model_name }}</strong>
+          <strong style="color: #ff6b70; font-size: 1rem;">{{ spot.price_display }}</strong>
+        </div>
+        <div class="adm-spec-mini-grid">
+          <div class="adm-spec-mini"><span>Fuel</span><strong>{{ spot.fuel_type }}</strong></div>
+          <div class="adm-spec-mini"><span>Gearbox</span><strong>{{ spot.transmission }}</strong></div>
+          <div class="adm-spec-mini"><span>Year</span><strong>{{ spot.manufacturing_year }}</strong></div>
+        </div>
+        <a href="{% url 'admin_panel:vehicle_detail' spot.pk %}" class="adm-btn adm-btn-red" style="width: 100%;">Inspect Vehicle</a>
+      </section>
+      {% endwith %}
+    {% endif %}
+  </div>
+</div>
+
+<!-- RECENT BOOKINGS -->
+<section class="adm-card">
+  <div class="adm-card-head">
+    <h2 class="adm-card-title">Latest Car Bookings</h2>
+    <a href="{% url 'admin_panel:bookings' %}" class="adm-btn adm-btn-sm">Manage All Bookings</a>
+  </div>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Customer Name</th>
+          <th>Vehicle Name</th>
+          <th>Booking Date</th>
+          <th>Booking Amount</th>
+          <th>Payment Status</th>
+          <th>Booking Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in recent_bookings %}
+          <tr>
+            <td><strong>{{ b.booking_code }}</strong></td>
+            <td>{{ b.customer.get_full_name|default:b.customer.username }}</td>
+            <td>{{ b.vehicle.brand.name }} {{ b.vehicle.model_name }}</td>
+            <td>{{ b.booking_date|date:"d M Y" }}</td>
+            <td>₹{{ b.booking_amount|floatformat:0 }}</td>
+            <td><span class="adm-badge {% if b.payment_status == 'Successful' %}green{% elif b.payment_status == 'Refunded' %}orange{% else %}red{% endif %}">{{ b.payment_status }}</span></td>
+            <td><span class="adm-badge {% if b.booking_status == 'Confirmed' or b.booking_status == 'Completed' %}green{% elif b.booking_status == 'Pending' %}orange{% else %}red{% endif %}">{{ b.booking_status }}</span></td>
+            <td><a href="{% url 'admin_panel:booking_receipt' b.pk %}" class="adm-btn adm-btn-sm">Receipt</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" style="color: var(--adm-muted);">No bookings recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- RECENT LISTINGS & ACTIVITY TIMELINE -->
+<div class="adm-grid-2">
+  <section class="adm-card" style="margin-bottom: 0;">
+    <div class="adm-card-head">
+      <h2 class="adm-card-title">Recent Vehicle Listings</h2>
+      <a href="{% url 'admin_panel:pending_approvals' %}" class="adm-btn adm-btn-sm">Pending Queue</a>
+    </div>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr><th>Vehicle</th><th>Seller</th><th>Price</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for v in recent_listings %}
+            <tr>
+              <td style="display: flex; align-items: center; gap: 10px;">
+                <img src="{{ v.image_url }}" alt="{{ v.model_name }}" class="adm-thumb">
+                <div>
+                  <strong>{{ v.brand.name }} {{ v.model_name }}</strong>
+                  <div style="font-size: 0.74rem; color: var(--adm-muted);">{{ v.created_at|date:"d M Y" }}</div>
+                </div>
+              </td>
+              <td>{{ v.seller_name|default:"Showroom" }}</td>
+              <td>{{ v.price_display }}</td>
+              <td><span class="adm-badge {% if v.status == 'Available' or v.status == 'Approved' %}green{% elif v.status == 'Pending Approval' or v.status == 'Reserved' %}orange{% elif v.status == 'Sold' %}blue{% else %}red{% endif %}">{{ v.status }}</span></td>
+              <td><a href="{% url 'admin_panel:vehicle_detail' v.pk %}" class="adm-btn adm-btn-sm">View</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="adm-card" style="margin-bottom: 0;">
+    <div class="adm-card-head">
+      <h2 class="adm-card-title">Recent System Activities</h2>
+    </div>
+    <div class="adm-timeline">
+      {% for act in recent_activities %}
+        <div class="adm-timeline-item">
+          <span class="adm-timeline-dot"></span>
+          <div>
+            <strong style="font-size: 0.86rem;">{{ act.action_type }}</strong>
+            <p style="font-size: 0.82rem; color: var(--adm-muted);">{{ act.description }}</p>
+            <span style="font-size: 0.72rem; color: #6B7280;">{{ act.created_at|date:"d M Y, H:i" }}</span>
+          </div>
+        </div>
+      {% empty %}
+        <p style="color: var(--adm-muted);">No system events logged yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+{{ chart_data|json_script:"adm-chart-data" }}
+{% endblock %}

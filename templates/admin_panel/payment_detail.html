@@ -1,0 +1,33 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Payment Detail — {{ payment.transaction_id }}</h1>
+    <p class="adm-page-sub">Booking {{ payment.booking.booking_code }} &bull; {{ payment.booking.vehicle.full_name }}</p>
+  </div>
+  <a href="{% url 'admin_panel:payments' %}" class="adm-btn">&larr; Back to Payments</a>
+</div>
+
+<section class="adm-card" style="max-width: 780px;">
+  <table class="adm-table">
+    <tbody>
+      <tr><th>Transaction ID</th><td><code>{{ payment.transaction_id }}</code></td></tr>
+      <tr><th>Booking Code</th><td><strong>{{ payment.booking.booking_code }}</strong> ({{ payment.booking.booking_type }})</td></tr>
+      <tr><th>Customer</th><td>{{ payment.customer.get_full_name|default:payment.customer.username }} ({{ payment.customer.email }})</td></tr>
+      <tr><th>Vehicle</th><td>{{ payment.booking.vehicle.full_name }} — {{ payment.booking.vehicle.price_display }}</td></tr>
+      <tr><th>Amount</th><td><strong>₹{{ payment.amount|floatformat:0 }} {{ payment.currency }}</strong></td></tr>
+      <tr><th>Payment Method</th><td>{{ payment.payment_method }}</td></tr>
+      <tr><th>Payment Status</th><td><strong>{{ payment.status }}</strong> (Verified: {{ payment.payment_verified|yesno:"Yes,No" }})</td></tr>
+      <tr><th>Cashfree Order ID</th><td><code>{{ payment.cashfree_order_id|default:'—' }}</code></td></tr>
+      <tr><th>Cashfree Payment ID</th><td><code>{{ payment.cashfree_payment_id|default:'—' }}</code></td></tr>
+      {% if payment.razorpay_order_id %}
+      <tr><th>Historical Razorpay Order ID</th><td><code>{{ payment.razorpay_order_id }}</code></td></tr>
+      <tr><th>Historical Razorpay Payment ID</th><td><code>{{ payment.razorpay_payment_id|default:'—' }}</code></td></tr>
+      {% endif %}
+      <tr><th>Created At</th><td>{{ payment.payment_date|date:"d M Y, H:i:s" }}</td></tr>
+      <tr><th>Updated At</th><td>{{ payment.updated_at|date:"d M Y, H:i:s" }}</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

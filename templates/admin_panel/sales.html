@@ -1,0 +1,41 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Sales Management</h1>
+    <p class="adm-page-sub">Only confirmed completed sales are counted in actual dealership revenue.</p>
+  </div>
+  <a href="{% url 'admin_panel:export_csv' %}?type=sales" class="adm-btn adm-btn-red">Export Sales CSV</a>
+</div>
+
+<div class="adm-kpi-grid">
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Total Completed Sales</div><div class="adm-kpi-value" style="margin-top:8px;">{{ stats.total_sales }}</div></div>
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Monthly Sales</div><div class="adm-kpi-value" style="margin-top:8px;">{{ stats.monthly_sales }}</div></div>
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Total Revenue (INR)</div><div class="adm-kpi-value" style="margin-top:8px;">₹{{ stats.total_revenue|floatformat:0 }}</div></div>
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Average Selling Price</div><div class="adm-kpi-value" style="margin-top:8px;">₹{{ stats.avg_price|floatformat:0 }}</div></div>
+</div>
+
+<div class="adm-card">
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Sale ID</th><th>Vehicle</th><th>Buyer</th><th>Seller / Dealer</th><th>Sale Price</th><th>Completion Date</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for s in sales %}
+          <tr>
+            <td><strong>{{ s.sale_code }}</strong></td>
+            <td>{{ s.vehicle.full_name }}</td>
+            <td>{{ s.buyer.get_full_name|default:s.buyer.email }}</td>
+            <td>{{ s.seller_dealer }}</td>
+            <td><strong>₹{{ s.sale_price|floatformat:0 }}</strong></td>
+            <td>{{ s.completion_date|date:"d M Y" }}</td>
+            <td><span class="adm-badge {% if s.status == 'Completed' %}green{% else %}red{% endif %}">{{ s.status }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" style="color: var(--adm-muted);">No sales records yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

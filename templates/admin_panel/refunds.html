@@ -1,0 +1,58 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Refund Requests &amp; History</h1>
+    <p class="adm-page-sub">Review completed refunds and process eligible cancellations.</p>
+  </div>
+</div>
+
+<div class="adm-card">
+  <h2 class="adm-card-title" style="margin-bottom: 14px;">Processed Refunds</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Transaction ID</th><th>Booking</th><th>Customer</th><th>Amount</th><th>Reason</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for r in refunds %}
+          <tr>
+            <td><code>{{ r.transaction_id }}</code></td>
+            <td>{{ r.booking.booking_code }}</td>
+            <td>{{ r.customer.email }}</td>
+            <td>₹{{ r.amount|floatformat:0 }}</td>
+            <td>{{ r.refund_reason|default:"Admin Refund" }}</td>
+            <td><span class="adm-badge orange">Refunded</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" style="color: var(--adm-muted);">No refunded transactions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="adm-card">
+  <h2 class="adm-card-title" style="margin-bottom: 14px;">Eligible Successful Payments</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Transaction ID</th><th>Booking</th><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for p in eligible %}
+          <tr>
+            <td><code>{{ p.transaction_id }}</code></td>
+            <td>{{ p.booking.booking_code }}</td>
+            <td>{{ p.customer.email }}</td>
+            <td>₹{{ p.amount|floatformat:0 }}</td>
+            <td>
+              <form method="post" action="{% url 'admin_panel:payment_action' p.pk %}" data-confirm="Issue refund for {{ p.transaction_id }}?">
+                {% csrf_token %}<input type="hidden" name="action" value="refund">
+                <button class="adm-btn adm-btn-sm" style="color: var(--adm-orange);">Process Refund</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

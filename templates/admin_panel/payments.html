@@ -1,0 +1,81 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Cashfree Payment Management</h1>
+    <p class="adm-page-sub">Audit Cashfree Sandbox &amp; preserved Razorpay transactions, filter by status or date, and manage eligible refunds.</p>
+  </div>
+  <a href="{% url 'admin_panel:export_csv' %}?type=payments" class="adm-btn">Export CSV</a>
+</div>
+
+<section class="adm-card">
+  <form method="get" class="adm-filter-bar" style="flex-wrap: wrap;">
+    <input type="text" name="q" value="{{ q }}" class="adm-input" placeholder="Search Booking ID, Customer email/name, Order ID..." style="min-width: 240px;">
+    <select name="status" class="adm-select">
+      <option value="">All Statuses</option>
+      {% for st in status_choices %}
+        <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+      {% endfor %}
+    </select>
+    <input type="date" name="date_from" value="{{ date_from }}" class="adm-input" title="From Date">
+    <input type="date" name="date_to" value="{{ date_to }}" class="adm-input" title="To Date">
+    <button type="submit" class="adm-btn adm-btn-red">Filter</button>
+    <a href="{% url 'admin_panel:payments' %}" class="adm-btn">Reset</a>
+  </form>
+
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px;">
+    <a href="?status=" class="adm-btn adm-btn-sm {% if not status_filter %}adm-btn-red{% endif %}">All</a>
+    <a href="?status=Successful" class="adm-btn adm-btn-sm {% if status_filter == 'Successful' %}adm-btn-red{% endif %}">Successful</a>
+    <a href="?status=Pending" class="adm-btn adm-btn-sm {% if status_filter == 'Pending' %}adm-btn-red{% endif %}">Pending</a>
+    <a href="?status=Failed" class="adm-btn adm-btn-sm {% if status_filter == 'Failed' %}adm-btn-red{% endif %}">Failed</a>
+    <a href="?status=Cancelled" class="adm-btn adm-btn-sm {% if status_filter == 'Cancelled' %}adm-btn-red{% endif %}">Cancelled</a>
+  </div>
+
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th><th>Customer</th><th>Vehicle</th><th>Gateway Order / Payment ID</th>
+          <th>Amount</th><th>Method</th><th>Date</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in payments %}
+          <tr>
+            <td><strong>{{ p.booking.booking_code }}</strong><br><small style="color:var(--adm-muted);">{{ p.transaction_id }}</small></td>
+            <td>{{ p.customer.get_full_name|default:p.customer.username }}<br><small style="color:var(--adm-muted);">{{ p.customer.email }}</small></td>
+            <td>{{ p.booking.vehicle.full_name }}</td>
+            <td>
+              {% if p.cashfree_order_id %}
+                <code>{{ p.cashfree_order_id }}</code><br>
+                <small style="color:var(--adm-muted);">CF Pay: {{ p.cashfree_payment_id|default:'Pending' }}</small>
+              {% elif p.razorpay_order_id %}
+                <code>{{ p.razorpay_order_id }}</code><br>
+                <small style="color:var(--adm-muted);">RZP (Archive): {{ p.razorpay_payment_id|default:'—' }}</small>
+              {% else %}
+                <span style="color:var(--adm-muted);">—</span>
+              {% endif %}
+            </td>
+            <td><strong>₹{{ p.amount|floatformat:0 }}</strong></td>
+            <td>{{ p.payment_method }}</td>
+            <td>{{ p.payment_date|date:"d M Y, H:i" }}</td>
+            <td><span class="adm-badge {% if p.status == 'Successful' %}green{% elif p.status == 'Refunded' or p.status == 'Pending' %}orange{% else %}red{% endif %}">{{ p.status }}</span></td>
+            <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <a href="{% url 'admin_panel:payment_detail' p.pk %}" class="adm-btn adm-btn-sm">View</a>
+              {% if p.status == 'Pending' %}
+                <form method="post" action="{% url 'admin_panel:payment_action' p.pk %}">{% csrf_token %}<input type="hidden" name="action" value="verify"><button class="adm-btn adm-btn-sm adm-btn-green">Verify</button></form>
+              {% endif %}
+              {% if p.status == 'Successful' %}
+                <form method="post" action="{% url 'admin_panel:payment_action' p.pk %}" data-confirm="Process refund for {{ p.transaction_id }}?">{% csrf_token %}<input type="hidden" name="action" value="refund"><button class="adm-btn adm-btn-sm" style="color:var(--adm-orange);">Refund</button></form>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="9" style="color: var(--adm-muted);">No payments matched your filters.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

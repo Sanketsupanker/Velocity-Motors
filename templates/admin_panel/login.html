@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Sign In — VELOCITY MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body class="admin-body">
+  <div class="admin-login-shell">
+    <div class="admin-login-card">
+      <div class="admin-login-brand">
+        <svg width="30" height="22" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+          <path d="M10 4L16 12L22 4" stroke="#D71920" stroke-width="2.4" stroke-linecap="square"/>
+        </svg>
+        <h1>VELOCITY <span>MOTORS</span></h1>
+      </div>
+
+      <h2 style="font-family: var(--adm-heading); font-size: 1.35rem; margin-bottom: 6px;">Administrator Console</h2>
+      <p class="admin-login-sub">Authorized showroom management access only. Public registration is disabled.</p>
+
+      {% if messages %}
+        <div class="adm-alerts">
+          {% for msg in messages %}
+            <div class="adm-alert {{ msg.tags }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'admin_panel:login' %}{% if next_url %}?next={{ next_url }}{% endif %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <div class="adm-field" style="margin-bottom: 16px;">
+          <label for="id_username" class="adm-label">Email or Username</label>
+          <input type="text" name="username" id="id_username" class="adm-input" placeholder="admin@velocitymotors.in" required autofocus>
+        </div>
+
+        <div class="adm-field" style="margin-bottom: 14px;">
+          <label for="id_password" class="adm-label">Password</label>
+          <div class="password-wrap">
+            <input type="password" name="password" id="id_password" class="adm-input" placeholder="Enter administrator password" required style="padding-right: 54px;">
+            <button type="button" class="password-toggle" data-toggle-password="id_password">Show</button>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; font-size: 0.82rem; color: var(--adm-muted);">
+          <label style="display: inline-flex; align-items: center; gap: 7px; cursor: pointer;">
+            <input type="checkbox" name="remember_me" checked> Remember me
+          </label>
+          <a href="#" onclick="alert('Contact your system administrator or run `python manage.py changepassword admin` to reset credentials.'); return false;" style="color: var(--adm-red);">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="adm-btn adm-btn-red" style="width: 100%; padding: 12px;">Sign In to Admin Panel</button>
+      </form>
+
+      <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--adm-border); font-size: 0.78rem; color: var(--adm-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span>Demo: <code>admin@velocitymotors.in</code> / <code>Admin@2026</code></span>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button type="button" class="adm-btn adm-btn-sm" onclick="document.getElementById('id_username').value='admin@velocitymotors.in';document.getElementById('id_password').value='Admin@2026';">Fill Demo</button>
+          <a href="/" style="color: #fff;">&larr; Customer Site</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="{% static 'js/admin_panel.js' %}"></script>
+</body>
+</html>

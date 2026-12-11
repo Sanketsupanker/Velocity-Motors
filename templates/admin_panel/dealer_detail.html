@@ -1,0 +1,28 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">{{ dealer.business_name }}</h1>
+    <p class="adm-page-sub">{{ dealer.dealer_name }} &bull; {{ dealer.location }} &bull; Status: <strong>{{ dealer.verification_status }}</strong></p>
+  </div>
+  <a href="{% url 'admin_panel:dealers' %}" class="adm-btn">&larr; All Dealers</a>
+</div>
+
+<div class="adm-kpi-grid">
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Total Listings</div><div class="adm-kpi-value" style="margin-top:8px;">{{ metrics.total_listings }}</div></div>
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Available Vehicles</div><div class="adm-kpi-value" style="margin-top:8px;">{{ metrics.available }}</div></div>
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Sold Vehicles</div><div class="adm-kpi-value" style="margin-top:8px;">{{ metrics.sold }}</div></div>
+  <div class="adm-kpi-card"><div class="adm-kpi-label">Completed Bookings</div><div class="adm-kpi-value" style="margin-top:8px;">{{ metrics.completed_bookings }}</div></div>
+</div>
+
+<div class="adm-card">
+  <h2 class="adm-card-title" style="margin-bottom: 14px;">Dealer Verification Controls</h2>
+  <form method="post" action="{% url 'admin_panel:dealer_verify' dealer.pk %}" style="display: flex; gap: 10px; flex-wrap: wrap;">
+    {% csrf_token %}
+    <button type="submit" name="verification_status" value="Verified" class="adm-btn adm-btn-green">Approve Dealer</button>
+    <button type="submit" name="verification_status" value="Rejected" class="adm-btn adm-btn-red">Reject</button>
+    <button type="submit" name="verification_status" value="Suspended" class="adm-btn">Suspend</button>
+  </form>
+</div>
+{% endblock %}

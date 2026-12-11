@@ -1,0 +1,49 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Pending Vehicle Approvals</h1>
+    <p class="adm-page-sub">Only administrator-approved listings become visible on the public showroom.</p>
+  </div>
+</div>
+
+{% for v in pending_vehicles %}
+  <div class="adm-card" style="display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start;">
+    <img src="{{ v.image_url }}" alt="{{ v.model_name }}" style="width: 100%; height: 155px; object-fit: cover; border-radius: 6px; border: 1px solid var(--adm-border);">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+        <div>
+          <span class="adm-badge orange">Pending Approval</span>
+          <h2 style="font-family: var(--adm-heading); font-size: 1.25rem; margin-top: 8px;">{{ v.full_name }}</h2>
+          <p style="font-size: 0.86rem; color: var(--adm-muted); margin-top: 4px;">
+            Asking Price: <strong style="color: #fff;">{{ v.price_display }}</strong> &bull;
+            {{ v.category.name }} &bull; {{ v.fuel_type }} &bull; {{ v.transmission }} &bull; {{ v.kilometres_driven }} km
+          </p>
+          <p style="font-size: 0.82rem; color: var(--adm-muted); margin-top: 6px;">
+            Seller: {{ v.seller_name|default:"Private Seller" }} ({{ v.seller_email }} / {{ v.seller_phone }}) &bull; {{ v.location }}
+          </p>
+        </div>
+        <a href="{% url 'admin_panel:vehicle_detail' v.pk %}" class="adm-btn adm-btn-sm">Inspect Full Details</a>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; align-items: center;">
+        <form method="post" action="{% url 'admin_panel:vehicle_status' v.pk %}">
+          {% csrf_token %}<input type="hidden" name="status" value="Approved">
+          <button type="submit" class="adm-btn adm-btn-green">Approve &amp; Publish</button>
+        </form>
+        <form method="post" action="{% url 'admin_panel:vehicle_status' v.pk %}" style="display: flex; gap: 8px; flex: 1; min-width: 260px;">
+          {% csrf_token %}<input type="hidden" name="status" value="Rejected">
+          <input type="text" name="reason" class="adm-input" placeholder="Reason for rejection or request more info..." required>
+          <button type="submit" class="adm-btn adm-btn-red">Reject</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <div class="adm-card" style="text-align: center; padding: 48px;">
+    <h2 class="adm-card-title">Approval Queue Clear</h2>
+    <p style="color: var(--adm-muted); margin-top: 8px;">There are no vehicles currently awaiting administrator approval.</p>
+  </div>
+{% endfor %}
+{% endblock %}

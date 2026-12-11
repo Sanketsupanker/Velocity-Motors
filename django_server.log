@@ -1,0 +1,4 @@
+[02/Dec/2026 10:20:24] "GET /admin-panel/login/ HTTP/1.1" 200 3516
+[02/Dec/2026 10:23:10] "POST /admin-panel/login/ HTTP/1.1" 200 3676
+[02/Dec/2026 10:23:10] "GET /static/css/admin.css HTTP/1.1" 304 0
+[02/Dec/2026 10:23:10] "GET /static/js/admin_panel.js HTTP/1.1" 304 0

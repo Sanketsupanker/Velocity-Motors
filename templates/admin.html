@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — VELOCITY MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/details.css">
+  <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+  <header class="site-header is-solid" id="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="brand-logo" aria-label="VELOCITY MOTORS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+            <path d="M10 4L16 12L22 4" stroke="#D71920" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <span class="brand-sub">SHOWROOM ADMIN CONSOLE</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Explore Cars</a>
+        <a href="luxury.html" class="nav-link">Luxury Collection</a>
+        <a href="sell_car.html" class="nav-link">Sell Your Car</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" aria-label="Saved wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-badge" data-wishlist-count>0</span>
+        </a>
+        <a href="login.html" class="icon-btn" aria-label="Member login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="contact.html" class="btn btn-primary header-contact-btn">Contact</a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Curation &amp; Approval Console</span>
+        <h1 class="section-heading">Admin Dashboard</h1>
+        <p class="section-subheading">Review user Sell-Car submissions. Only approved listings appear in the live VELOCITY MOTORS showroom.</p>
+      </div>
+    </section>
+
+    <section class="section bg-black">
+      <div class="container">
+        <div id="admin-auth-gate" class="auth-gate-box" style="display: none;">
+          <span class="eyebrow">Restricted Console</span>
+          <h2 class="section-heading" style="font-size: 1.5rem;">Administrator Sign-In Required</h2>
+          <p style="color: var(--text-silver); margin-top: 10px;">
+            Sign in with the Demo Admin account (<code>admin@velocitymotors.in</code> / <code>Admin@2026</code>) to approve or reject user vehicle listings.
+          </p>
+          <div class="auth-gate-actions">
+            <a href="admin_login.html?next=admin.html" id="admin-signin-btn" class="btn btn-primary">Sign In at Admin Portal</a>
+          </div>
+        </div>
+
+        <div id="admin-content" style="display: none;">
+          <div class="stats-strip" style="margin-top: 0; margin-bottom: 52px;">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-pending">0</div>
+              <div class="stat-label">Pending Sell Requests</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-approved">0</div>
+              <div class="stat-label">Approved User Cars Live</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-transactions">0</div>
+              <div class="stat-label">Razorpay Transactions</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-live-cars">60</div>
+              <div class="stat-label">Total Live Showroom Cars</div>
+            </div>
+          </div>
+
+          <span class="eyebrow">Approval Queue</span>
+          <h2 class="section-heading" style="font-size: 1.8rem; margin-bottom: 22px;">Pending Sell-Car Requests</h2>
+          <div id="admin-pending-list" style="display: grid; gap: 18px;"></div>
+          <div class="empty-state" id="admin-pending-empty" style="display: none;">
+            <h3>No Pending Sell Requests</h3>
+            <p>When a user submits a vehicle on Sell Your Car, it will appear here for your approval before going live.</p>
+          </div>
+
+          <div style="margin-top: 56px;">
+            <span class="eyebrow">Moderation Log</span>
+            <h2 class="section-heading" style="font-size: 1.8rem; margin-bottom: 22px;">Processed User Listings</h2>
+            <div id="admin-processed-list" style="display: grid; gap: 14px;"></div>
+          </div>
+
+          <div style="margin-top: 56px;">
+            <span class="eyebrow">Payments Ledger</span>
+            <h2 class="section-heading" style="font-size: 1.8rem; margin-bottom: 22px;">All Customer Razorpay Transactions</h2>
+            <div id="admin-transactions-list" style="display: grid; gap: 14px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 VELOCITY MOTORS. All rights reserved.</p>
+        <div class="footer-bottom-right">
+          <button type="button" class="back-to-top" data-back-to-top>Back to Top</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/wishlist.js"></script>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/payment.js"></script>
+  <script src="../static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head no-print">
+  <div>
+    <h1 class="adm-page-title">Booking Receipt — {{ booking.booking_code }}</h1>
+    <p class="adm-page-sub">Official showroom booking confirmation &amp; transaction record.</p>
+  </div>
+  <div style="display: flex; gap: 10px;">
+    <button type="button" onclick="window.print()" class="adm-btn adm-btn-red">Print / Save PDF</button>
+    <a href="{% url 'admin_panel:bookings' %}" class="adm-btn">&larr; Back</a>
+  </div>
+</div>
+
+<div class="adm-card" style="max-width: 720px; border-top: 3px solid var(--adm-red);">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--adm-border); padding-bottom: 16px; margin-bottom: 18px;">
+    <div>
+      <strong style="font-size: 1.15rem; letter-spacing: 0.14em;">VELOCITY <span style="color: var(--adm-red);">MOTORS</span></strong>
+      <div style="font-size: 0.8rem; color: var(--adm-muted);">Booking Reference: {{ booking.booking_code }}</div>
+    </div>
+    <span class="adm-badge green">{{ booking.booking_status }}</span>
+  </div>
+  <table class="adm-table">
+    <tbody>
+      <tr><td>Customer</td><td><strong>{{ booking.customer.get_full_name|default:booking.customer.username }}</strong> ({{ booking.customer.email }})</td></tr>
+      <tr><td>Vehicle</td><td><strong>{{ booking.vehicle.full_name }}</strong></td></tr>
+      <tr><td>Showroom Price</td><td>{{ booking.vehicle.price_display }}</td></tr>
+      <tr><td>Booking Type</td><td>{{ booking.booking_type }}</td></tr>
+      <tr><td>Booking Amount</td><td><strong>₹{{ booking.booking_amount|floatformat:0 }}</strong></td></tr>
+      <tr><td>Payment Status</td><td>{{ booking.payment_status }}</td></tr>
+      {% if payment %}
+        <tr><td>Transaction ID</td><td><code>{{ payment.transaction_id }}</code> ({{ payment.payment_method }})</td></tr>
+      {% endif %}
+      <tr><td>Booking Date</td><td>{{ booking.booking_date|date:"d M Y, H:i" }}</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,234 @@
+/* ==========================================================================
+   VELOCITY MOTORS — EXPLORE, LUXURY COLLECTION & WISHLIST STYLES
+   ========================================================================== */
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Filter Sidebar */
+.filter-sidebar {
+  background: linear-gradient(165deg, #191a1e 0%, #101013 100%);
+  border: 1px solid var(--border-medium);
+  border-top: 2px solid var(--accent-red);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 48px rgba(0, 0, 0, 0.55);
+  border-radius: var(--radius-xs);
+  padding: 28px 24px;
+  position: sticky;
+  top: 94px;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.filter-header h2 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.filter-reset-btn {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+.filter-reset-btn:hover {
+  text-decoration: underline;
+}
+
+.filter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Catalog Main Toolbar */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, rgba(26, 27, 32, 0.92) 0%, rgba(15, 15, 18, 0.96) 100%);
+  border: 1px solid var(--border-medium);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  margin-bottom: 26px;
+}
+
+.catalog-count {
+  font-size: 0.9rem;
+  color: var(--text-silver);
+}
+
+.catalog-count strong {
+  color: var(--text-white);
+  font-family: var(--font-display);
+}
+
+.catalog-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.catalog-sort-select {
+  width: 220px;
+  height: 42px;
+}
+
+.mobile-filter-toggle {
+  display: none;
+}
+
+.active-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-dark-grey);
+  border: 1px solid var(--border-medium);
+  font-size: 0.76rem;
+  color: var(--text-silver);
+}
+
+.filter-chip button {
+  color: var(--accent-red);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* Empty State */
+.empty-state {
+  background: var(--bg-charcoal);
+  border: 1px solid var(--border-subtle);
+  padding: 72px 32px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: var(--text-silver);
+  max-width: 440px;
+  margin: 0 auto 24px;
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.page-btn {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-charcoal);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-silver);
+  transition: all var(--transition-fast);
+}
+
+.page-btn:hover:not(:disabled),
+.page-btn.is-active {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: var(--text-white);
+}
+
+.page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Luxury Collection Editorial Hero & Pillars */
+.luxury-hero-band {
+  position: relative;
+  min-height: 62vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 150px 0 72px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.luxury-hero-band img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.luxury-hero-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.45) 0%, rgba(8, 8, 8, 0.94) 100%);
+}
+
+.luxury-hero-band .container {
+  position: relative;
+  z-index: 2;
+}
+
+.concierge-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.concierge-box {
+  background: var(--bg-charcoal);
+  border: 1px solid var(--border-subtle);
+  padding: 28px;
+}
+
+.concierge-box h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.concierge-box p {
+  font-size: 0.88rem;
+  color: var(--text-silver);
+}

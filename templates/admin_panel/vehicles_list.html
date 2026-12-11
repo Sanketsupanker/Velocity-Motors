@@ -1,0 +1,135 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">{% if filters.status %}{{ filters.status }} Vehicles{% else %}Vehicle Inventory{% endif %} ({{ total_matching }})</h1>
+    <p class="adm-page-sub">Search, filter, approve, reserve, or update showroom vehicles.</p>
+  </div>
+  <a href="{% url 'admin_panel:vehicle_add' %}" class="adm-btn adm-btn-red">+ Add New Vehicle</a>
+</div>
+
+<section class="adm-card">
+  <form method="get" class="adm-filter-bar">
+    <input type="text" name="q" value="{{ filters.q }}" class="adm-input" placeholder="Search model, variant, seller...">
+    <select name="brand" class="adm-select">
+      <option value="">All Brands</option>
+      {% for b in brands %}
+        <option value="{{ b.pk }}" {% if filters.brand == b.pk|stringformat:"s" %}selected{% endif %}>{{ b.name }}</option>
+      {% endfor %}
+    </select>
+    <input type="number" name="year" value="{{ filters.year }}" class="adm-input" placeholder="Year" style="min-width: 95px;">
+    <select name="fuel" class="adm-select">
+      <option value="">All Fuels</option>
+      <option value="Petrol" {% if filters.fuel == 'Petrol' %}selected{% endif %}>Petrol</option>
+      <option value="Hybrid" {% if filters.fuel == 'Hybrid' %}selected{% endif %}>Hybrid</option>
+      <option value="Electric" {% if filters.fuel == 'Electric' %}selected{% endif %}>Electric</option>
+      <option value="Diesel" {% if filters.fuel == 'Diesel' %}selected{% endif %}>Diesel</option>
+    </select>
+    <select name="transmission" class="adm-select">
+      <option value="">All Transmissions</option>
+      <option value="Automatic" {% if filters.transmission == 'Automatic' %}selected{% endif %}>Automatic</option>
+      <option value="Manual" {% if filters.transmission == 'Manual' %}selected{% endif %}>Manual</option>
+    </select>
+    <select name="price" class="adm-select">
+      <option value="">Any Price</option>
+      <option value="under-1.5" {% if filters.price == 'under-1.5' %}selected{% endif %}>Under ₹1.5 Cr</option>
+      <option value="1.5-3.0" {% if filters.price == '1.5-3.0' %}selected{% endif %}>₹1.5 – ₹3.0 Cr</option>
+      <option value="above-3.0" {% if filters.price == 'above-3.0' %}selected{% endif %}>Above ₹3.0 Cr</option>
+    </select>
+    <select name="status" class="adm-select">
+      <option value="">All Statuses</option>
+      {% for st in status_choices %}
+        <option value="{{ st }}" {% if filters.status == st %}selected{% endif %}>{{ st }}</option>
+      {% endfor %}
+    </select>
+    <input type="text" name="location" value="{{ filters.location }}" class="adm-input" placeholder="Location">
+    <select name="sort" class="adm-select">
+      <option value="-created_at" {% if filters.sort == '-created_at' %}selected{% endif %}>Newest Listed</option>
+      <option value="selling_price" {% if filters.sort == 'selling_price' %}selected{% endif %}>Price: Low to High</option>
+      <option value="-selling_price" {% if filters.sort == '-selling_price' %}selected{% endif %}>Price: High to Low</option>
+      <option value="-manufacturing_year" {% if filters.sort == '-manufacturing_year' %}selected{% endif %}>Model Year</option>
+    </select>
+    <button type="submit" class="adm-btn adm-btn-red">Filter</button>
+    <a href="{% url 'admin_panel:vehicles' %}" class="adm-btn">Reset</a>
+  </form>
+
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Brand</th>
+          <th>Model &amp; Variant</th>
+          <th>Year</th>
+          <th>Price</th>
+          <th>Seller / Dealer</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in page_obj %}
+          <tr>
+            <td>#{{ v.pk }}</td>
+            <td><img src="{{ v.image_url }}" alt="{{ v.model_name }}" class="adm-thumb"></td>
+            <td><strong>{{ v.brand.name }}</strong></td>
+            <td>{{ v.model_name }}<div style="font-size: 0.74rem; color: var(--adm-muted);">{{ v.variant }}</div></td>
+            <td>{{ v.manufacturing_year }}</td>
+            <td><strong>{{ v.price_display }}</strong></td>
+            <td>{% if v.dealer %}{{ v.dealer.business_name }}{% else %}{{ v.seller_name|default:"Private Seller" }}{% endif %}</td>
+            <td>{{ v.location }}</td>
+            <td>
+              <span class="adm-badge {% if v.status == 'Available' or v.status == 'Approved' %}green{% elif v.status == 'Pending Approval' or v.status == 'Reserved' %}orange{% elif v.status == 'Sold' %}blue{% else %}red{% endif %}">{{ v.status }}</span>
+            </td>
+            <td>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <a href="{% url 'admin_panel:vehicle_detail' v.pk %}" class="adm-btn adm-btn-sm">View</a>
+                <a href="{% url 'admin_panel:vehicle_edit' v.pk %}" class="adm-btn adm-btn-sm">Edit</a>
+                {% if v.status == 'Pending Approval' %}
+                  <form method="post" action="{% url 'admin_panel:vehicle_status' v.pk %}" style="display: inline;">
+                    {% csrf_token %}<input type="hidden" name="status" value="Approved">
+                    <button type="submit" class="adm-btn adm-btn-sm adm-btn-green">Approve</button>
+                  </form>
+                {% endif %}
+                {% if v.status != 'Reserved' and v.status != 'Sold' %}
+                  <form method="post" action="{% url 'admin_panel:vehicle_status' v.pk %}" style="display: inline;">
+                    {% csrf_token %}<input type="hidden" name="status" value="Reserved">
+                    <button type="submit" class="adm-btn adm-btn-sm">Reserve</button>
+                  </form>
+                {% endif %}
+                {% if v.status != 'Sold' %}
+                  <form method="post" action="{% url 'admin_panel:vehicle_status' v.pk %}" style="display: inline;">
+                    {% csrf_token %}<input type="hidden" name="status" value="Sold">
+                    <button type="submit" class="adm-btn adm-btn-sm">Mark Sold</button>
+                  </form>
+                {% endif %}
+                <form method="post" action="{% url 'admin_panel:vehicle_delete' v.pk %}" data-confirm="Delete {{ v.brand.name }} {{ v.model_name }}?" style="display: inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="adm-btn adm-btn-sm" style="color: #ff6b70;">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="10" style="color: var(--adm-muted);">No vehicles matched your filter criteria.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <div class="adm-pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&q={{ filters.q }}&status={{ filters.status }}&brand={{ filters.brand }}" class="adm-btn adm-btn-sm">Previous</a>
+      {% endif %}
+      <span class="adm-btn adm-btn-sm adm-btn-red">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&q={{ filters.q }}&status={{ filters.status }}&brand={{ filters.brand }}" class="adm-btn adm-btn-sm">Next</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

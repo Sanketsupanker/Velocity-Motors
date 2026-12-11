@@ -1,0 +1,55 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Category Management</h1>
+    <p class="adm-page-sub">Manage SUV, Sedan, Hatchback, Coupe, Convertible, Sports Car, EV, and MUV classifications.</p>
+  </div>
+</div>
+
+<div class="adm-grid-2">
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Add / Edit Category</h2>
+    <form method="post" class="adm-timeline">
+      {% csrf_token %}
+      <input type="hidden" name="category_id" id="cat-id-input" value="">
+      <div class="adm-field">
+        <label class="adm-label">Category Name *</label>
+        <input type="text" name="name" id="cat-name-input" class="adm-input" placeholder="e.g. Hypercar" required>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Description</label>
+        <textarea name="description" id="cat-desc-input" class="adm-textarea" placeholder="Short showroom description..."></textarea>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="adm-btn adm-btn-red" style="flex:1;">Save Category</button>
+        <button type="button" class="adm-btn" onclick="document.getElementById('cat-id-input').value='';document.getElementById('cat-name-input').value='';document.getElementById('cat-desc-input').value='';">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Active Body Categories</h2>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead><tr><th>Category</th><th>Vehicles</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for c in categories %}
+            <tr>
+              <td><strong>{{ c.name }}</strong><div style="font-size: 0.76rem; color: var(--adm-muted);">{{ c.description }}</div></td>
+              <td>{{ c.vehicle_count }}</td>
+              <td style="display:flex; gap:6px;">
+                <button type="button" class="adm-btn adm-btn-sm" onclick="document.getElementById('cat-id-input').value='{{ c.pk }}';document.getElementById('cat-name-input').value='{{ c.name|escapejs }}';document.getElementById('cat-desc-input').value='{{ c.description|escapejs }}';window.scrollTo({top:0,behavior:'smooth'});">Edit</button>
+                <form method="post" action="{% url 'admin_panel:category_delete' c.pk %}" data-confirm="Delete category {{ c.name }}?">
+                  {% csrf_token %}<button class="adm-btn adm-btn-sm" style="color:#ff6b70;">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VELOCITY MOTORS — Find Your Drive. Own Your Journey. Curated luxury and performance automotive showroom.">
+  <title>VELOCITY MOTORS — Find Your Drive. Own Your Journey.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/home.css">
+  <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+  <!-- DJANGO_BLOCK: header -->
+  <header class="site-header is-transparent" id="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="brand-logo" aria-label="VELOCITY MOTORS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+            <path d="M10 4L16 12L22 4" stroke="#D71920" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <span class="brand-sub">PRIVATE AUTOMOTIVE GALLERY</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="home.html" class="nav-link is-active">Home</a>
+        <a href="cars.html" class="nav-link">Explore Cars</a>
+        <a href="luxury.html" class="nav-link">Luxury Collection</a>
+        <a href="sell_car.html" class="nav-link">Sell Your Car</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="icon-btn" aria-label="Saved wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-badge" data-wishlist-count>0</span>
+        </a>
+        <a href="login.html" class="icon-btn" aria-label="Member login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="contact.html" class="btn btn-primary header-contact-btn">Contact</a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+      <div>
+        <div class="mobile-drawer-head">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-list">
+          <a href="home.html" class="mobile-nav-link is-active"><span>Home</span><span>01</span></a>
+          <a href="cars.html" class="mobile-nav-link"><span>Explore Cars</span><span>02</span></a>
+          <a href="luxury.html" class="mobile-nav-link"><span>Luxury Collection</span><span>03</span></a>
+          <a href="sell_car.html" class="mobile-nav-link"><span>Sell Your Car</span><span>04</span></a>
+          <a href="about.html" class="mobile-nav-link"><span>About Us</span><span>05</span></a>
+          <a href="wishlist.html" class="mobile-nav-link"><span>Wishlist</span><span>06</span></a>
+          <a href="login.html" class="mobile-nav-link"><span>Account</span><span>07</span></a>
+        </nav>
+      </div>
+      <div class="mobile-drawer-foot">
+        <a href="contact.html" class="btn btn-primary btn-full">Contact Showroom</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Search Overlay -->
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <div class="search-overlay-inner" role="dialog" aria-label="Quick Vehicle Search">
+      <div class="search-overlay-top">
+        <span class="eyebrow" style="margin-bottom: 0;">Showroom Quick Search</span>
+        <button type="button" class="icon-btn" id="search-overlay-close" aria-label="Close search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="search-overlay-input-wrap">
+        <input type="text" id="global-search-input" class="search-overlay-input" placeholder="Search Porsche, BMW M4, AMG GT, SUV...">
+      </div>
+      <div class="search-overlay-results" id="global-search-results"></div>
+    </div>
+  </div>
+  <!-- /DJANGO_BLOCK: header -->
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero" aria-label="Featured Showcase">
+      <div class="hero-bg">
+        <img src="../static/images/hero/hero-porsche-showroom.jpg" alt="Jet Black Porsche 911 sports car inside dark VELOCITY MOTORS showroom">
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-label">The Art of Automotive Excellence</p>
+          <h1 class="hero-title">
+            DRIVE<br>
+            BEYOND<br>
+            LIMITS<span class="accent-dot">.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Discover exceptional automobiles. Experience performance, luxury, and freedom with every journey.
+          </p>
+          <div class="hero-actions">
+            <a href="cars.html" class="btn btn-primary">
+              <span>Explore Collection</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="sell_car.html" class="btn btn-outline">Sell Your Car</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="container hero-bottom-inner">
+          <a href="#search-section" class="scroll-indicator" aria-label="Scroll to vehicle search">
+            <span class="scroll-mouse" aria-hidden="true"></span>
+            <span>Scroll to Explore</span>
+          </a>
+          <span class="hero-index-tag">01 / PREMIUM COLLECTION</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PREMIUM CAR SEARCH SECTION -->
+    <section class="search-section" id="search-section">
+      <div class="container">
+        <div class="search-panel" data-reveal>
+          <div class="search-panel-head">
+            <h2 class="search-panel-title">Find Your Perfect Drive</h2>
+            <p class="search-panel-count"><span id="search-live-count">12</span> Curated Automobiles Available</p>
+          </div>
+          <form class="search-grid" id="home-search-form">
+            <div class="form-group">
+              <label for="search-brand" class="form-label">Brand</label>
+              <select id="search-brand" class="form-select">
+                <option value="all">Select Brand</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="search-model" class="form-label">Model</label>
+              <select id="search-model" class="form-select">
+                <option value="all">Select Model</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="search-price" class="form-label">Price Range</label>
+              <select id="search-price" class="form-select">
+                <option value="all">Any Budget</option>
+                <option value="under-1.5">Under ₹1.50 Cr</option>
+                <option value="1.5-2.5">₹1.50 Cr – ₹2.50 Cr</option>
+                <option value="2.5-4.0">₹2.50 Cr – ₹4.00 Cr</option>
+                <option value="above-4.0">Above ₹4.00 Cr</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="search-fuel" class="form-label">Fuel Type</label>
+              <select id="search-fuel" class="form-select">
+                <option value="all">All Fuels</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Electric">Electric</option>
+                <option value="Diesel">Diesel</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="search-transmission" class="form-label">Transmission</label>
+              <select id="search-transmission" class="form-select">
+                <option value="all">All Transmissions</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary search-submit-btn">Find My Car</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED VEHICLES SECTION -->
+    <section class="section bg-black">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="eyebrow">Curated For You</span>
+            <h2 class="section-heading">Exceptional Cars.<br>Extraordinary Experiences.</h2>
+            <p class="section-subheading">
+              Explore a collection of carefully selected automobiles that redefine driving excellence.
+            </p>
+          </div>
+          <a href="cars.html" class="btn btn-outline">View All Vehicles</a>
+        </div>
+
+        <div class="vehicles-grid" id="featured-vehicles-grid" data-reveal></div>
+
+        <div class="featured-footer-cta" data-reveal>
+          <a href="cars.html" class="btn btn-primary">
+            <span>View All Vehicles</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LUXURY COLLECTION BANNER -->
+    <section class="luxury-banner">
+      <div class="luxury-banner-bg">
+        <img src="../static/images/hero/luxury-banner-amg.jpg" alt="Mercedes-AMG GT dark metallic coupe cruising at night against illuminated skyline">
+      </div>
+      <div class="luxury-banner-overlay"></div>
+      <div class="container">
+        <div class="luxury-banner-content" data-reveal>
+          <span class="eyebrow">Signature Concierge Tier</span>
+          <h2 class="luxury-banner-title">
+            MORE THAN A CAR.<br>
+            IT'S A STATEMENT.
+          </h2>
+          <p class="luxury-banner-desc">
+            Discover automobiles crafted for those who appreciate exceptional design, refined comfort, and uncompromising performance.
+          </p>
+          <a href="luxury.html" class="btn btn-primary">
+            <span>Explore Luxury Collection</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BROWSE BY BRAND -->
+    <section class="section bg-charcoal">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="eyebrow">Marque Portfolio</span>
+            <h2 class="section-heading">The World's Finest<br>Automotive Brands</h2>
+          </div>
+          <a href="cars.html" class="btn btn-ghost">Explore Full Inventory</a>
+        </div>
+
+        <div class="brands-grid" id="brands-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 6. BODY TYPE COLLECTION -->
+    <section class="section bg-black">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="eyebrow">Architectural Silhouettes</span>
+            <h2 class="section-heading">Explore By Body Style</h2>
+            <p class="section-subheading">Select the silhouette engineered around your lifestyle, stance, and driving cadence.</p>
+          </div>
+        </div>
+
+        <div class="body-types-grid" id="body-types-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 7. WHY CHOOSE VELOCITY MOTORS -->
+    <section class="section bg-charcoal">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="eyebrow">Showroom Standards</span>
+            <h2 class="section-heading">The Velocity Difference</h2>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card" data-reveal data-reveal-delay="1">
+            <div class="pillar-top">
+              <span class="pillar-number">01</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+            </div>
+            <h3 class="pillar-title">01 – Verified Vehicles</h3>
+            <p class="pillar-desc">Every listed vehicle goes through an appropriate verification process.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal data-reveal-delay="2">
+            <div class="pillar-top">
+              <span class="pillar-number">02</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+            </div>
+            <h3 class="pillar-title">02 – Transparent Pricing</h3>
+            <p class="pillar-desc">Clear vehicle information and straightforward pricing.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal data-reveal-delay="3">
+            <div class="pillar-top">
+              <span class="pillar-number">03</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+            </div>
+            <h3 class="pillar-title">03 – Premium Experience</h3>
+            <p class="pillar-desc">A professional and convenient car buying and selling experience.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal data-reveal-delay="4">
+            <div class="pillar-top">
+              <span class="pillar-number">04</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </span>
+            </div>
+            <h3 class="pillar-title">04 – Trusted Transactions</h3>
+            <p class="pillar-desc">Structured booking and transaction management.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SELL YOUR CAR SECTION -->
+    <section class="section sell-cta-section">
+      <div class="sell-cta-bg">
+        <img src="../static/images/cars/audi-rs5.jpg" alt="Dark Mythos Black luxury performance coupe inside VELOCITY MOTORS studio">
+      </div>
+      <div class="sell-cta-overlay"></div>
+      <div class="container">
+        <div class="sell-cta-grid">
+          <div data-reveal>
+            <span class="eyebrow">Consignment &amp; Direct Acquisition</span>
+            <h2 class="section-heading">Ready To Sell Your Car?</h2>
+            <p class="section-subheading" style="margin-bottom: 34px;">
+              Turn your automobile into an opportunity. List your car and connect with serious buyers.
+            </p>
+            <a href="sell_car.html" class="btn btn-primary">
+              <span>Sell Your Car Now</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div class="sell-steps-list" data-reveal>
+            <div class="sell-step-item">
+              <span class="sell-step-num">01</span>
+              <div class="sell-step-text">
+                <h3>01 – List Your Vehicle</h3>
+                <p>Submit specifications, service provenance, and studio photographs in minutes.</p>
+              </div>
+            </div>
+            <div class="sell-step-item">
+              <span class="sell-step-num">02</span>
+              <div class="sell-step-text">
+                <h3>02 – Connect With Buyers</h3>
+                <p>Reach pre-qualified enthusiasts and private collectors across our network.</p>
+              </div>
+            </div>
+            <div class="sell-step-item">
+              <span class="sell-step-num">03</span>
+              <div class="sell-step-text">
+                <h3>03 – Complete Your Sale</h3>
+                <p>Enjoy structured documentation, inspection support, and secure settlement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CUSTOMER TESTIMONIALS -->
+    <section class="section bg-black">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="eyebrow">Client Perspectives (Sample Content)</span>
+            <h2 class="section-heading">Trust Built On Every Journey</h2>
+          </div>
+          <div class="testimonials-header-controls">
+            <button type="button" class="slider-arrow-btn" id="testimonial-prev" aria-label="Previous testimonial">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="slider-arrow-btn" id="testimonial-next" aria-label="Next testimonial">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="testimonials-viewport" data-reveal>
+          <div class="testimonials-track" id="testimonials-track"></div>
+        </div>
+        <div class="slider-dots" id="testimonials-dots"></div>
+      </div>
+    </section>
+
+    <!-- 10. NEWSLETTER SECTION -->
+    <section class="section-tight bg-charcoal">
+      <div class="container">
+        <div class="newsletter-box" data-reveal>
+          <div>
+            <span class="eyebrow">Private Dispatches</span>
+            <h2 class="section-heading" style="font-size: clamp(1.7rem, 2.8vw, 2.4rem);">Stay Ahead Of The Drive</h2>
+            <p class="section-subheading">
+              Get updates about exclusive listings, premium arrivals, and exceptional automotive offers.
+            </p>
+          </div>
+          <div>
+            <form id="newsletter-form" novalidate>
+              <div class="newsletter-form-row">
+                <input type="email" id="newsletter-email" class="form-control" placeholder="Enter your email address" aria-label="Email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </div>
+              <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+              <p class="newsletter-note">By subscribing, you agree to receive curated showroom alerts. Unsubscribe anytime with complete privacy.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DJANGO_BLOCK: footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="home.html" class="brand-logo" aria-label="VELOCITY MOTORS">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+                <path d="M10 4L16 12L22 4" stroke="#D71920" stroke-width="2.4" stroke-linecap="square"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">
+              <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+              <span class="brand-sub">PRIVATE AUTOMOTIVE GALLERY</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Find Your Drive. Own Your Journey.</p>
+          <p class="footer-meta">
+            Flagship Galleries: Worli Sea Face, Mumbai • Chanakyapuri, New Delhi • Lavelle Road, Bengaluru
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="cars.html">Buy Cars</a></li>
+            <li><a href="luxury.html">Luxury Collection</a></li>
+            <li><a href="cars.html?sort=newest">New Arrivals</a></li>
+            <li><a href="sell_car.html">Sell Your Car</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html#dealers">Our Dealers</a></li>
+            <li><a href="contact.html#faqs">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-links">
+            <li><a href="contact.html#support">Privacy Policy</a></li>
+            <li><a href="contact.html#support">Terms and Conditions</a></li>
+            <li><a href="contact.html#support">Help Centre</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 VELOCITY MOTORS. All rights reserved.</p>
+        <div class="footer-bottom-right">
+          <div class="social-links" aria-label="Social Media">
+            <a href="#site-header" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#site-header" class="social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+            <a href="#site-header" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+          <button type="button" class="back-to-top" data-back-to-top>
+            <span>Back to Top</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- /DJANGO_BLOCK: footer -->
+
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/wishlist.js"></script>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/home.js"></script>
+</body>
+</html>

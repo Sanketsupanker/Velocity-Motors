@@ -1,0 +1,60 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Brand Management</h1>
+    <p class="adm-page-sub">Manage luxury automotive marques. Brands with dependent vehicles cannot be deleted.</p>
+  </div>
+</div>
+
+<div class="adm-grid-2">
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;" id="brand-form-title">Add / Edit Brand</h2>
+    <form method="post" enctype="multipart/form-data" class="adm-timeline" id="brand-form">
+      {% csrf_token %}
+      <input type="hidden" name="brand_id" id="brand-id-input" value="">
+      <div class="adm-field">
+        <label class="adm-label">Brand Name *</label>
+        <input type="text" name="name" id="brand-name-input" class="adm-input" placeholder="e.g. Aston Martin" required>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Short Code</label>
+        <input type="text" name="code" id="brand-code-input" class="adm-input" placeholder="e.g. AM">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Brand Logo (Optional)</label>
+        <input type="file" name="logo" accept="image/*" class="adm-input">
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="adm-btn adm-btn-red" style="flex:1;">Save Brand</button>
+        <button type="button" class="adm-btn" onclick="document.getElementById('brand-id-input').value='';document.getElementById('brand-name-input').value='';document.getElementById('brand-code-input').value='';">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">All Registered Brands</h2>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead><tr><th>Brand</th><th>Code</th><th>Vehicles</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for b in brands %}
+            <tr>
+              <td><strong>{{ b.name }}</strong></td>
+              <td>{{ b.code }}</td>
+              <td>{{ b.vehicle_count }}</td>
+              <td><span class="adm-badge {% if b.is_active %}green{% else %}red{% endif %}">{% if b.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+              <td style="display: flex; gap: 6px;">
+                <button type="button" class="adm-btn adm-btn-sm" onclick="document.getElementById('brand-id-input').value='{{ b.pk }}';document.getElementById('brand-name-input').value='{{ b.name|escapejs }}';document.getElementById('brand-code-input').value='{{ b.code|escapejs }}';window.scrollTo({top:0,behavior:'smooth'});">Edit</button>
+                <form method="post" action="{% url 'admin_panel:brand_toggle' b.pk %}">{% csrf_token %}<button class="adm-btn adm-btn-sm">Toggle</button></form>
+                <form method="post" action="{% url 'admin_panel:brand_delete' b.pk %}" data-confirm="Delete {{ b.name }}?">{% csrf_token %}<button class="adm-btn adm-btn-sm" style="color:#ff6b70;">Delete</button></form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Test Drive Requests</h1>
+    <p class="adm-page-sub">Approve, reschedule, assign dealers, or mark showroom test drives completed.</p>
+  </div>
+</div>
+
+<div class="adm-card">
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Preferred Date/Time</th><th>Location</th><th>Status</th><th>Manage</th></tr></thead>
+      <tbody>
+        {% for t in requests %}
+          <tr>
+            <td><strong>{{ t.request_code }}</strong></td>
+            <td>{{ t.customer_name }}<div style="font-size:0.74rem;color:var(--adm-muted);">{{ t.phone }}</div></td>
+            <td>{{ t.vehicle.brand.name }} {{ t.vehicle.model_name }}</td>
+            <td>{{ t.preferred_date|date:"d M Y" }} &bull; {{ t.preferred_time }}</td>
+            <td>{{ t.location }}</td>
+            <td><span class="adm-badge {% if t.status == 'Approved' or t.status == 'Completed' %}green{% elif t.status == 'Pending' %}orange{% else %}red{% endif %}">{{ t.status }}</span></td>
+            <td>
+              <form method="post" action="{% url 'admin_panel:test_drive_action' t.pk %}" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                {% csrf_token %}
+                <input type="date" name="preferred_date" value="{{ t.preferred_date|date:'Y-m-d' }}" class="adm-input" style="width: auto; padding: 4px 8px;">
+                <select name="dealer_id" class="adm-select" style="width: auto; padding: 4px 8px;">
+                  <option value="">Dealer...</option>
+                  {% for d in dealers %}<option value="{{ d.pk }}" {% if t.dealer_id == d.pk %}selected{% endif %}>{{ d.business_name }}</option>{% endfor %}
+                </select>
+                <button type="submit" name="status" value="Approved" class="adm-btn adm-btn-sm adm-btn-green">Approve</button>
+                <button type="submit" name="status" value="Rescheduled" class="adm-btn adm-btn-sm">Reschedule</button>
+                <button type="submit" name="status" value="Completed" class="adm-btn adm-btn-sm">Complete</button>
+                <button type="submit" name="status" value="Rejected" class="adm-btn adm-btn-sm" style="color:#ff6b70;">Reject</button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" style="color: var(--adm-muted);">No test drive requests yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

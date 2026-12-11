@@ -1,0 +1,60 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head no-print">
+  <div>
+    <h1 class="adm-page-title">Reports &amp; Exports</h1>
+    <p class="adm-page-sub">Real-time MySQL business reports with CSV export and print-ready layout.</p>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <a href="{% url 'admin_panel:export_csv' %}?type={{ report_type }}" class="adm-btn adm-btn-red">Export CSV</a>
+    <button type="button" onclick="window.print()" class="adm-btn">Print Report</button>
+  </div>
+</div>
+
+<div class="adm-card no-print">
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <a href="?type=sales" class="adm-btn adm-btn-sm {% if report_type == 'sales' %}adm-btn-red{% endif %}">Sales &amp; Revenue</a>
+    <a href="?type=inventory" class="adm-btn adm-btn-sm {% if report_type == 'inventory' %}adm-btn-red{% endif %}">Inventory &amp; Brand Sales</a>
+    <a href="?type=dealers" class="adm-btn adm-btn-sm {% if report_type == 'dealers' %}adm-btn-red{% endif %}">Dealer Performance</a>
+    <a href="?type=bookings" class="adm-btn adm-btn-sm {% if report_type == 'bookings' %}adm-btn-red{% endif %}">Booking Report</a>
+    <a href="?type=payments" class="adm-btn adm-btn-sm {% if report_type == 'payments' %}adm-btn-red{% endif %}">Payment Report</a>
+    <a href="?type=customers" class="adm-btn adm-btn-sm {% if report_type == 'customers' %}adm-btn-red{% endif %}">Customer Report</a>
+  </div>
+</div>
+
+<div class="adm-grid-2">
+  <div class="adm-card"><h2 class="adm-card-title" style="margin-bottom: 12px;">Revenue Trend (₹ Cr)</h2><canvas id="chart-revenue" height="160"></canvas></div>
+  <div class="adm-card"><h2 class="adm-card-title" style="margin-bottom: 12px;">Monthly Sales</h2><canvas id="chart-sales" height="160"></canvas></div>
+</div>
+
+<div class="adm-card">
+  <h2 class="adm-card-title" style="margin-bottom: 14px;">Brand-Wise Sales &amp; Stock</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Brand</th><th>Total Vehicles</th><th>Sold Vehicles</th></tr></thead>
+      <tbody>
+        {% for b in brand_sales %}
+          <tr><td><strong>{{ b.name }}</strong></td><td>{{ b.total_count }}</td><td>{{ b.sold_count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="adm-card">
+  <h2 class="adm-card-title" style="margin-bottom: 14px;">Dealer Performance Summary</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Business</th><th>Location</th><th>Listings</th><th>Sold</th><th>Enquiries</th></tr></thead>
+      <tbody>
+        {% for d in dealer_perf %}
+          <tr><td><strong>{{ d.business_name }}</strong></td><td>{{ d.location }}</td><td>{{ d.listings }}</td><td>{{ d.sold }}</td><td>{{ d.enq_count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{{ chart_data|json_script:"adm-chart-data" }}
+{% endblock %}

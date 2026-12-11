@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Profile &amp; Transactions — VELOCITY MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/details.css">
+  <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+  <header class="site-header is-solid" id="site-header">
+    <div class="container header-inner">
+      <a href="home.html" class="brand-logo" aria-label="VELOCITY MOTORS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+            <path d="M10 4L16 12L22 4" stroke="#D71920" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <span class="brand-sub">PRIVATE AUTOMOTIVE GALLERY</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Explore Cars</a>
+        <a href="luxury.html" class="nav-link">Luxury Collection</a>
+        <a href="sell_car.html" class="nav-link">Sell Your Car</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-search aria-label="Search inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="icon-btn" aria-label="Saved wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-badge" data-wishlist-count>0</span>
+        </a>
+        <a href="login.html" class="icon-btn" aria-label="Member login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="contact.html" class="btn btn-primary header-contact-btn">Contact</a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>Client Profile</span>
+        </nav>
+        <span class="eyebrow">Private Client Portal</span>
+        <h1 class="section-heading">Profile, Transactions &amp; Listings</h1>
+      </div>
+    </section>
+
+    <section class="section bg-black">
+      <div class="container">
+        <div id="profile-auth-gate" class="auth-gate-box" style="display: none;">
+          <span class="eyebrow">Sign In Required</span>
+          <h2 class="section-heading" style="font-size: 1.5rem;">Access Your Private Client Portal</h2>
+          <p style="color: var(--text-silver); margin-top: 10px;">Sign in to manage your saved showroom profile and track your Sell Your Car requests.</p>
+          <div class="auth-gate-actions">
+            <a href="login.html" id="profile-signin-btn" class="btn btn-primary">Sign In</a>
+            <a href="register.html" id="profile-register-btn" class="btn btn-outline">Create Account</a>
+          </div>
+        </div>
+
+        <div id="profile-content" style="display: none;">
+          <div class="details-panel" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+            <div>
+              <span class="eyebrow" id="prof-role" style="margin-bottom: 8px;">Private Client</span>
+              <h2 id="prof-name" style="margin-bottom: 6px;">Client Name</h2>
+              <p style="font-size: 0.9rem; color: var(--text-silver);">
+                <span id="prof-email"></span> &bull; <span id="prof-phone"></span>
+              </p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="admin.html" id="prof-admin-link" class="btn btn-primary btn-sm" style="display: none;">Open Admin Dashboard</a>
+              <a href="sell_car.html" class="btn btn-outline btn-sm">Sell a Vehicle</a>
+              <button type="button" class="btn btn-outline btn-sm" id="prof-logout-btn">Sign Out</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 48px;">
+            <span class="eyebrow">Payment History</span>
+            <h2 class="section-heading" style="font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: 24px;">My Bookings &amp; Payments</h2>
+            <div id="profile-transactions-list" style="display: grid; gap: 18px;"></div>
+            <div class="empty-state" id="profile-transactions-empty" style="display: none;">
+              <h3>No Payments Recorded Yet</h3>
+              <p>Select any vehicle and complete a Cashfree Sandbox booking or purchase to see your verified receipt here.</p>
+              <a href="cars.html" class="btn btn-primary">Explore Vehicles</a>
+            </div>
+          </div>
+
+          <div style="margin-top: 48px;">
+            <span class="eyebrow">Consignment Submissions</span>
+            <h2 class="section-heading" style="font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: 24px;">My Sell-Car Requests</h2>
+            <div id="profile-sell-list" style="display: grid; gap: 18px;"></div>
+            <div class="empty-state" id="profile-sell-empty" style="display: none;">
+              <h3>No Sell-Car Submissions</h3>
+              <p>Submit your automobile via Sell Your Car. Once approved by Admin, it goes live in the showroom.</p>
+              <a href="sell_car.html" class="btn btn-primary">List Your Vehicle</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 VELOCITY MOTORS. All rights reserved.</p>
+        <div class="footer-bottom-right">
+          <button type="button" class="back-to-top" data-back-to-top>Back to Top</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/data.js"></script>
+  <script src="../static/js/wishlist.js"></script>
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/profile.js"></script>
+</body>
+</html>

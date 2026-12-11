@@ -1,0 +1,30 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Administrator Users</h1>
+    <p class="adm-page-sub">Staff and superuser accounts authorized to access the VELOCITY MOTORS Admin Console.</p>
+  </div>
+</div>
+
+<div class="adm-card">
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Username</th><th>Full Name</th><th>Email</th><th>Role</th><th>Last Login</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for a in admins %}
+          <tr>
+            <td><strong>{{ a.username }}</strong></td>
+            <td>{{ a.get_full_name|default:"—" }}</td>
+            <td>{{ a.email }}</td>
+            <td><span class="adm-badge {% if a.is_superuser %}red{% else %}blue{% endif %}">{% if a.is_superuser %}Superuser{% else %}Staff Admin{% endif %}</span></td>
+            <td>{{ a.last_login|date:"d M Y, H:i"|default:"Never" }}</td>
+            <td><span class="adm-badge {% if a.is_active %}green{% else %}red{% endif %}">{% if a.is_active %}Active{% else %}Disabled{% endif %}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

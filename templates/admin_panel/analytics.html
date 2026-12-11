@@ -1,0 +1,62 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Sales &amp; Inventory Analytics</h1>
+    <p class="adm-page-sub">Interactive visualizations powered by live MySQL dealership queries.</p>
+  </div>
+  <form method="get" style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <select name="range" class="adm-select" style="width: auto;">
+      <option value="7d" {% if range_key == '7d' %}selected{% endif %}>Last 7 Days</option>
+      <option value="30d" {% if range_key == '30d' %}selected{% endif %}>Last 30 Days</option>
+      <option value="6m" {% if range_key == '6m' %}selected{% endif %}>Last 6 Months</option>
+      <option value="year" {% if range_key == 'year' %}selected{% endif %}>This Year</option>
+      <option value="custom" {% if range_key == 'custom' %}selected{% endif %}>Custom Range</option>
+    </select>
+    <input type="date" name="start" value="{{ start_str }}" class="adm-input" style="width: auto;">
+    <input type="date" name="end" value="{{ end_str }}" class="adm-input" style="width: auto;">
+    <button type="submit" class="adm-btn adm-btn-red">Update</button>
+  </form>
+</div>
+
+<div class="adm-grid-2">
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 14px;">Monthly Revenue (₹ Cr)</h2>
+    <canvas id="chart-revenue" height="170"></canvas>
+  </div>
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 14px;">Monthly Vehicle Sales</h2>
+    <canvas id="chart-sales" height="170"></canvas>
+  </div>
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 14px;">Vehicle Listing Trends</h2>
+    <canvas id="chart-listings" height="170"></canvas>
+  </div>
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 14px;">Booking Status Distribution</h2>
+    <canvas id="chart-bookings" height="170"></canvas>
+  </div>
+</div>
+
+<div class="adm-card">
+  <h2 class="adm-card-title" style="margin-bottom: 14px;">Top Marques by Inventory Volume</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Brand</th><th>Code</th><th>Total Vehicles</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for b in brand_breakdown %}
+          <tr>
+            <td><strong>{{ b.name }}</strong></td>
+            <td>{{ b.code }}</td>
+            <td>{{ b.v_count }}</td>
+            <td><span class="adm-badge {% if b.is_active %}green{% else %}red{% endif %}">{% if b.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{{ chart_data|json_script:"adm-chart-data" }}
+{% endblock %}

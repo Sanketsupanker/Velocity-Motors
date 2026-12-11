@@ -1,0 +1,204 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">{{ page_title }}</h1>
+    <p class="adm-page-sub">Complete vehicle specifications, pricing, images, and seller provenance.</p>
+  </div>
+  <a href="{% url 'admin_panel:vehicles' %}" class="adm-btn">&larr; Back to Vehicles</a>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Basic Information</h2>
+    <div class="adm-form-grid">
+      <div class="adm-field">
+        <label class="adm-label">Brand *</label>
+        <select name="brand" class="adm-select" required>
+          {% for b in brands %}
+            <option value="{{ b.pk }}" {% if vehicle and vehicle.brand_id == b.pk %}selected{% endif %}>{{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Category *</label>
+        <select name="category" class="adm-select" required>
+          {% for c in categories %}
+            <option value="{{ c.pk }}" {% if vehicle and vehicle.category_id == c.pk %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Model *</label>
+        <input type="text" name="model_name" value="{{ vehicle.model_name|default:'' }}" class="adm-input" required>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Variant</label>
+        <input type="text" name="variant" value="{{ vehicle.variant|default:'' }}" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Manufacturing Year *</label>
+        <input type="number" name="manufacturing_year" value="{{ vehicle.manufacturing_year|default:2024 }}" class="adm-input" required>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Registration Year</label>
+        <input type="number" name="registration_year" value="{{ vehicle.registration_year|default:2024 }}" class="adm-input">
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Technical Details</h2>
+    <div class="adm-form-grid">
+      <div class="adm-field">
+        <label class="adm-label">Fuel Type</label>
+        <select name="fuel_type" class="adm-select">
+          <option value="Petrol" {% if vehicle.fuel_type == 'Petrol' %}selected{% endif %}>Petrol</option>
+          <option value="Hybrid" {% if vehicle.fuel_type == 'Hybrid' %}selected{% endif %}>Hybrid</option>
+          <option value="Electric" {% if vehicle.fuel_type == 'Electric' %}selected{% endif %}>Electric</option>
+          <option value="Diesel" {% if vehicle.fuel_type == 'Diesel' %}selected{% endif %}>Diesel</option>
+        </select>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Transmission</label>
+        <select name="transmission" class="adm-select">
+          <option value="Automatic" {% if vehicle.transmission == 'Automatic' %}selected{% endif %}>Automatic</option>
+          <option value="Manual" {% if vehicle.transmission == 'Manual' %}selected{% endif %}>Manual</option>
+        </select>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Engine Capacity</label>
+        <input type="text" name="engine_capacity" value="{{ vehicle.engine_capacity|default:'' }}" class="adm-input" placeholder="e.g. 2981 cc">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Mileage</label>
+        <input type="text" name="mileage" value="{{ vehicle.mileage|default:'' }}" class="adm-input" placeholder="e.g. 11.2 km/l">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Kilometres Driven</label>
+        <input type="number" name="kilometres_driven" value="{{ vehicle.kilometres_driven|default:0 }}" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Previous Owners</label>
+        <input type="number" name="previous_owners" value="{{ vehicle.previous_owners|default:1 }}" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Vehicle Colour</label>
+        <input type="text" name="color" value="{{ vehicle.color|default:'' }}" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Status</label>
+        <select name="status" class="adm-select">
+          {% for st in status_choices %}
+            <option value="{{ st }}" {% if vehicle %}{% if vehicle.status == st %}selected{% endif %}{% elif st == 'Available' %}selected{% endif %}>{{ st }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Pricing &amp; Flags</h2>
+    <div class="adm-form-grid">
+      <div class="adm-field">
+        <label class="adm-label">Selling Price (INR) *</label>
+        <input type="number" step="0.01" name="selling_price" value="{{ vehicle.selling_price|default:'' }}" class="adm-input" placeholder="e.g. 19900000" required>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Original Price (Optional INR)</label>
+        <input type="number" step="0.01" name="original_price" value="{{ vehicle.original_price|default:'' }}" class="adm-input">
+      </div>
+      <div class="adm-field" style="justify-content: flex-end; gap: 10px;">
+        <label><input type="checkbox" name="is_negotiable" {% if vehicle.is_negotiable %}checked{% endif %}> Price Negotiable</label>
+        <label><input type="checkbox" name="is_featured" {% if vehicle.is_featured %}checked{% endif %}> Featured on Homepage</label>
+        <label><input type="checkbox" name="is_luxury" {% if vehicle.is_luxury %}checked{% endif %}> Luxury Collection Tier</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Description, Features &amp; Specifications</h2>
+    <div class="adm-form-grid">
+      <div class="adm-field">
+        <label class="adm-label">Description</label>
+        <textarea name="description" class="adm-textarea">{{ vehicle.description|default:'' }}</textarea>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Features</label>
+        <textarea name="features" class="adm-textarea">{{ vehicle.features|default:'' }}</textarea>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Specifications</label>
+        <textarea name="specifications" class="adm-textarea">{{ vehicle.specifications|default:'' }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Vehicle Images</h2>
+    <div class="adm-form-grid">
+      <div class="adm-field">
+        <label class="adm-label">Main Vehicle Image</label>
+        <input type="file" name="main_image" accept="image/*" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Exterior Images</label>
+        <input type="file" name="exterior_images" accept="image/*" multiple class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Interior Images</label>
+        <input type="file" name="interior_images" accept="image/*" multiple class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Dashboard Images</label>
+        <input type="file" name="dashboard_images" accept="image/*" multiple class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Additional Images</label>
+        <input type="file" name="additional_images" accept="image/*" multiple class="adm-input">
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Seller &amp; Dealer Information</h2>
+    <div class="adm-form-grid">
+      <div class="adm-field">
+        <label class="adm-label">Dealer</label>
+        <select name="dealer" class="adm-select">
+          <option value="">Private Seller / Direct Showroom</option>
+          {% for d in dealers %}
+            <option value="{{ d.pk }}" {% if vehicle.dealer_id == d.pk %}selected{% endif %}>{{ d.business_name }} ({{ d.location }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Seller Name</label>
+        <input type="text" name="seller_name" value="{{ vehicle.seller_name|default:'' }}" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Seller Phone / Contact</label>
+        <input type="text" name="seller_phone" value="{{ vehicle.seller_phone|default:'' }}" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Seller Email</label>
+        <input type="email" name="seller_email" value="{{ vehicle.seller_email|default:'' }}" class="adm-input">
+      </div>
+      <div class="adm-field">
+        <label class="adm-label">Registration Location</label>
+        <input type="text" name="location" value="{{ vehicle.location|default:'Mumbai Flagship Gallery' }}" class="adm-input">
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+    <button type="submit" name="submit_action" value="publish" class="adm-btn adm-btn-red">Publish Listing</button>
+    <button type="submit" name="submit_action" value="save" class="adm-btn adm-btn-green">Save Vehicle</button>
+    <button type="submit" name="submit_action" value="draft" class="adm-btn">Save as Draft</button>
+    <a href="{% url 'admin_panel:vehicles' %}" class="adm-btn">Cancel</a>
+  </div>
+</form>
+{% endblock %}

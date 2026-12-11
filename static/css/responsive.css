@@ -1,0 +1,261 @@
+/* ==========================================================================
+   VELOCITY MOTORS — RESPONSIVE BREAKPOINTS
+   Desktop >= 1440px | Laptop 1024px–1439px | Tablet 768px–1023px | Mobile 320px–767px
+   ========================================================================== */
+
+/* Laptop (1024px – 1439px) */
+@media (max-width: 1280px) {
+  .container {
+    padding: 0 28px;
+  }
+
+  .nav-desktop {
+    gap: 20px;
+  }
+
+  .nav-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .catalog-layout {
+    grid-template-columns: 265px 1fr;
+    gap: 26px;
+  }
+
+  .vehicles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vehicles-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .search-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .search-submit-btn {
+    width: 100%;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet (768px – 1023px) */
+@media (max-width: 1023px) {
+  .section {
+    padding: 84px 0;
+  }
+
+  .nav-desktop,
+  .header-contact-btn {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-bg img {
+    object-position: 68% center;
+  }
+
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .search-section {
+    margin-top: 0;
+    padding-top: 40px;
+  }
+
+  .body-types-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sell-cta-grid,
+  .newsletter-box,
+  .details-top-grid,
+  .details-content-grid,
+  .sell-wizard-layout,
+  .about-story-grid,
+  .contact-grid,
+  .auth-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .auth-visual {
+    min-height: 260px;
+  }
+
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-sidebar {
+    position: static;
+    display: none;
+  }
+
+  .filter-sidebar.is-open {
+    display: block;
+  }
+
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
+
+  .testimonials-track {
+    grid-auto-columns: calc((100% - 24px) / 2);
+  }
+
+  .concierge-strip,
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
+
+/* Mobile (320px – 767px) */
+@media (max-width: 767px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 68px 0;
+  }
+
+  .site-header {
+    height: 72px;
+  }
+
+  .brand-title {
+    font-size: 0.92rem;
+    letter-spacing: 0.16em;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .hero {
+    min-height: 88vh;
+    padding-top: 92px;
+    padding-bottom: 96px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 9vw, 3.2rem);
+  }
+
+  .page-hero {
+    padding: 118px 0 48px;
+  }
+
+  .luxury-hero-band {
+    min-height: 48vh;
+    padding: 118px 0 48px;
+  }
+
+  .hero-bg img {
+    object-position: 62% center;
+    opacity: 0.78;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.56) 45%, rgba(8, 8, 8, 0.96) 100%);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-index-tag {
+    display: none;
+  }
+
+  .search-panel {
+    padding: 24px 20px;
+  }
+
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicles-grid,
+  .vehicles-grid-3,
+  .body-types-grid,
+  .pillars-grid,
+  .concierge-strip,
+  .stats-strip,
+  .specs-table,
+  .features-checklist,
+  .form-grid-2,
+  .wizard-progress,
+  .upload-preview-grid,
+  .search-overlay-results {
+    grid-template-columns: 1fr;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonials-track {
+    grid-auto-columns: 100%;
+  }
+
+  .newsletter-box {
+    padding: 36px 22px;
+  }
+
+  .newsletter-form-row {
+    flex-direction: column;
+  }
+
+  .auth-form-panel {
+    padding: 32px 22px;
+  }
+
+  .wizard-card,
+  .details-summary-card,
+  .details-panel {
+    padding: 24px 20px;
+  }
+
+  .gallery-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

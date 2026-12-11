@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Receipt &amp; Status — VELOCITY MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/details.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+</head>
+<body>
+  <header class="site-header is-solid" id="site-header">
+    <div class="container header-inner">
+      <a href="/home.html" class="brand-logo" aria-label="VELOCITY MOTORS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4L14 20H18L30 4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+            <path d="M9 4L16 14L23 4" stroke="#D71920" stroke-width="2.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-title">VELOCITY <span>MOTORS</span></span>
+          <span class="brand-sub">FIND YOUR DRIVE. OWN YOUR JOURNEY.</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="/home.html" class="nav-link">Home</a>
+        <a href="/cars.html" class="nav-link">Explore Cars</a>
+        <a href="/luxury.html" class="nav-link">Luxury Collection</a>
+        <a href="/profile.html" class="nav-link">Client Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding: 130px 0 90px; min-height: 85vh;">
+    <div class="container" style="max-width: 760px;">
+      <div class="details-panel">
+        {% if state == 'SUCCESS' %}
+          <span class="eyebrow" style="color: #4ade80;">Payment Successful &amp; Verified</span>
+          <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; color: var(--text-white); margin: 6px 0 8px;">Booking Confirmed</h1>
+        {% elif state == 'CANCELLED' %}
+          <span class="eyebrow" style="color: #facc15;">Payment Cancelled</span>
+          <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; color: var(--text-white); margin: 6px 0 8px;">Booking Unpaid</h1>
+        {% elif state == 'FAILED' %}
+          <span class="eyebrow" style="color: #f87171;">Payment Failed</span>
+          <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; color: var(--text-white); margin: 6px 0 8px;">Booking Unpaid</h1>
+        {% else %}
+          <span class="eyebrow" style="color: #facc15;">Verification Pending</span>
+          <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; color: var(--text-white); margin: 6px 0 8px;">Checking Cashfree Status</h1>
+        {% endif %}
+
+        <p style="color: var(--text-silver); margin: 0 0 24px;">{{ message }}</p>
+
+        {% if booking %}
+        <div class="payment-breakdown" style="margin-bottom: 24px;">
+          <div class="payment-breakdown-row">
+            <span>Booking Reference</span>
+            <strong>{{ booking.booking_code }}</strong>
+          </div>
+          <div class="payment-breakdown-row">
+            <span>Vehicle</span>
+            <strong>{{ booking.vehicle.full_name }}</strong>
+          </div>
+          <div class="payment-breakdown-row">
+            <span>Booking Type</span>
+            <strong>{{ booking.booking_type }}</strong>
+          </div>
+          <div class="payment-breakdown-row is-highlight">
+            <span>Amount</span>
+            <strong>₹{{ booking.booking_amount|floatformat:0 }}</strong>
+          </div>
+          <div class="payment-breakdown-row">
+            <span>Cashfree Order ID</span>
+            <strong>{{ payment.cashfree_order_id|default:'—' }}</strong>
+          </div>
+          <div class="payment-breakdown-row">
+            <span>Cashfree Payment ID</span>
+            <strong>{{ payment.cashfree_payment_id|default:'—' }}</strong>
+          </div>
+          <div class="payment-breakdown-row">
+            <span>Payment Method</span>
+            <strong>{{ payment.payment_method|default:'Cashfree' }}</strong>
+          </div>
+          <div class="payment-breakdown-row">
+            <span>Date &amp; Time</span>
+            <strong>{{ payment.payment_date|date:"d M Y, h:i A" }}</strong>
+          </div>
+          <div class="payment-breakdown-row">
+            <span>Status</span>
+            <strong style="color: {% if state == 'SUCCESS' %}#4ade80{% elif state == 'FAILED' %}#f87171{% else %}#facc15{% endif %};">{{ payment.status }}</strong>
+          </div>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          {% if state == 'PENDING' and booking %}
+            <button type="button" class="btn btn-primary" id="recheck-status-btn" data-booking-id="{{ booking.pk }}">Recheck Status</button>
+          {% endif %}
+          {% if state in 'FAILED,CANCELLED' and booking %}
+            <a href="/car_details.html?id={{ booking.vehicle.slug }}" class="btn btn-primary">Retry Payment</a>
+          {% endif %}
+          <a href="/profile.html" class="btn btn-primary">Go to Client Portal</a>
+          {% if state == 'SUCCESS' %}
+            <button type="button" class="btn btn-outline" onclick="window.print()">Print Receipt</button>
+          {% endif %}
+          {% if booking %}
+            <a href="/car_details.html?id={{ booking.vehicle.slug }}" class="btn btn-outline">Back to Vehicle</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('recheck-status-btn')?.addEventListener('click', async function () {
+      const id = this.dataset.bookingId;
+      this.disabled = true;
+      this.textContent = 'Checking...';
+      try {
+        const res = await fetch(`/api/payments/status/${id}/`, { credentials: 'same-origin' });
+        if (res.ok) window.location.reload();
+      } finally {
+        this.disabled = false;
+        this.textContent = 'Recheck Status';
+      }
+    });
+  </script>
+</body>
+</html>

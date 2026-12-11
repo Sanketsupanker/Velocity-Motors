@@ -1,0 +1,46 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">Customer Enquiries</h1>
+    <p class="adm-page-sub">Respond to client questions, assign enquiries to dealers, and track resolution status.</p>
+  </div>
+</div>
+
+{% for e in enquiries %}
+  <div class="adm-card">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+      <div>
+        <span class="adm-badge {% if e.status == 'Responded' or e.status == 'Closed' %}green{% elif e.status == 'New' %}red{% else %}orange{% endif %}">{{ e.status }}</span>
+        <strong style="margin-left: 8px;">{{ e.enquiry_code }}</strong> &bull;
+        <span>{{ e.customer_name }} ({{ e.email }} / {{ e.phone }})</span>
+        <p style="font-size: 0.84rem; color: var(--adm-muted); margin-top: 6px;">Vehicle: {{ e.vehicle.full_name|default:"General Showroom Inquiry" }} &bull; {{ e.created_at|date:"d M Y, H:i" }}</p>
+      </div>
+    </div>
+    <p style="margin: 14px 0; padding: 12px 14px; background: var(--adm-bg); border-radius: 6px; font-size: 0.9rem;">{{ e.message }}</p>
+    {% if e.reply_message %}
+      <p style="margin-bottom: 14px; font-size: 0.85rem; color: var(--adm-green);">Admin Reply: {{ e.reply_message }}</p>
+    {% endif %}
+    <form method="post" action="{% url 'admin_panel:enquiry_action' e.pk %}" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      {% csrf_token %}
+      <input type="text" name="reply_message" class="adm-input" placeholder="Write response..." style="flex: 1; min-width: 220px;">
+      <select name="dealer_id" class="adm-select" style="width: auto;">
+        <option value="">Assign Dealer...</option>
+        {% for d in dealers %}
+          <option value="{{ d.pk }}" {% if e.dealer_id == d.pk %}selected{% endif %}>{{ d.business_name }}</option>
+        {% endfor %}
+      </select>
+      <select name="status" class="adm-select" style="width: auto;">
+        <option value="New" {% if e.status == 'New' %}selected{% endif %}>New</option>
+        <option value="In Progress" {% if e.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+        <option value="Responded" {% if e.status == 'Responded' %}selected{% endif %}>Responded</option>
+        <option value="Closed" {% if e.status == 'Closed' %}selected{% endif %}>Closed</option>
+      </select>
+      <button type="submit" class="adm-btn adm-btn-red">Update Enquiry</button>
+    </form>
+  </div>
+{% empty %}
+  <div class="adm-card"><p style="color: var(--adm-muted);">No customer enquiries found.</p></div>
+{% endfor %}
+{% endblock %}

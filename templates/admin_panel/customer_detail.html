@@ -1,0 +1,72 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+{% block content %}
+<div class="adm-page-head">
+  <div>
+    <h1 class="adm-page-title">{{ customer.get_full_name|default:customer.username }}</h1>
+    <p class="adm-page-sub">{{ customer.email }} &bull; Joined {{ customer.date_joined|date:"d M Y" }}</p>
+  </div>
+  <a href="{% url 'admin_panel:customers' %}" class="adm-btn">&larr; All Customers</a>
+</div>
+
+<div class="adm-grid-2">
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Edit Customer Information</h2>
+    <form method="post" class="adm-timeline">
+      {% csrf_token %}
+      <div class="adm-form-grid-2">
+        <div class="adm-field"><label class="adm-label">First Name</label><input type="text" name="first_name" value="{{ customer.first_name }}" class="adm-input"></div>
+        <div class="adm-field"><label class="adm-label">Last Name</label><input type="text" name="last_name" value="{{ customer.last_name }}" class="adm-input"></div>
+      </div>
+      <div class="adm-field"><label class="adm-label">Email</label><input type="email" name="email" value="{{ customer.email }}" class="adm-input"></div>
+      <div class="adm-form-grid-2">
+        <div class="adm-field"><label class="adm-label">Mobile Number</label><input type="text" name="phone" value="{{ profile.phone }}" class="adm-input"></div>
+        <div class="adm-field"><label class="adm-label">City</label><input type="text" name="city" value="{{ profile.city }}" class="adm-input"></div>
+      </div>
+      <button type="submit" class="adm-btn adm-btn-red">Save Customer Changes</button>
+    </form>
+  </div>
+
+  <div class="adm-card">
+    <h2 class="adm-card-title" style="margin-bottom: 16px;">Purchase &amp; Booking History</h2>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead><tr><th>Booking</th><th>Vehicle</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td><strong>{{ b.booking_code }}</strong></td>
+              <td>{{ b.vehicle.brand.name }} {{ b.vehicle.model_name }}</td>
+              <td>₹{{ b.booking_amount|floatformat:0 }}</td>
+              <td><span class="adm-badge">{{ b.booking_status }}</span></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" style="color: var(--adm-muted);">No bookings yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="adm-card">
+  <h2 class="adm-card-title" style="margin-bottom: 16px;">Customer Enquiries</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead><tr><th>Code</th><th>Vehicle</th><th>Message</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for e in enquiries %}
+          <tr>
+            <td>{{ e.enquiry_code }}</td>
+            <td>{{ e.vehicle.model_name|default:"General" }}</td>
+            <td>{{ e.message|truncatechars:90 }}</td>
+            <td><span class="adm-badge">{{ e.status }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" style="color: var(--adm-muted);">No enquiries submitted by this customer.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
